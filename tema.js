@@ -23,6 +23,15 @@
     'Suaves': ['8px', '12px', '16px', '12px'],
     'Retos': ['2px', '4px', '6px', '4px']
   };
+  /* Estilos prontos. "Padrão" é o visual original do site. */
+  var ESTILOS = {
+    'Padrão (bordô e dourado)': {cores: {principal: '#7B1E2E', destaque: '#D4A24C', fundo: '#FBF8F8', texto: '#231416'}, fonte_titulos: 'Manrope', fonte_texto: 'Manrope', cantos: 'Arredondados'},
+    'Azul profissional': {cores: {principal: '#1F4E79', destaque: '#E0A526', fundo: '#F7F9FC', texto: '#14202B'}, fonte_titulos: 'Plus Jakarta Sans', fonte_texto: 'Inter', cantos: 'Suaves'},
+    'Verde natural': {cores: {principal: '#2F6A4F', destaque: '#D9A441', fundo: '#F8FAF7', texto: '#1B2A22'}, fonte_titulos: 'Outfit', fonte_texto: 'DM Sans', cantos: 'Arredondados'},
+    'Grafite elegante': {cores: {principal: '#3A3536', destaque: '#B8895A', fundo: '#FAFAF9', texto: '#1C1A1A'}, fonte_titulos: 'Playfair Display', fonte_texto: 'Inter', cantos: 'Suaves'}
+  };
+  var PADRAO_NOME = 'Padrão (bordô e dourado)';
+
   var PADRAO = {
     cores: {principal: '#7B1E2E', destaque: '#D4A24C', fundo: '#FBF8F8', texto: '#231416'},
     fonte_titulos: 'Manrope', fonte_texto: 'Manrope', cantos: 'Arredondados',
@@ -35,8 +44,12 @@
     return '"' + (FONTES[nome] ? nome : 'Manrope') + '", ' + (f[1] === 'serif' ? 'Georgia, serif' : 'system-ui, -apple-system, "Segoe UI", Arial, sans-serif');
   }
 
-  function aplicar(a) {
-    a = a || {};
+  function aplicar(entrada) {
+    entrada = entrada || {};
+    var estilo = entrada.estilo || (entrada.cores ? 'Personalizado' : PADRAO_NOME);
+    /* Personalizado usa os campos editados no painel; os outros usam o estilo pronto */
+    var visual = estilo === 'Personalizado' ? (entrada.personalizado || entrada) : (ESTILOS[estilo] || ESTILOS[PADRAO_NOME]);
+    var a = Object.assign({}, entrada, {cores: visual.cores, fonte_titulos: visual.fonte_titulos, fonte_texto: visual.fonte_texto, cantos: visual.cantos});
     var c = Object.assign({}, PADRAO.cores, a.cores || {});
     var r = document.documentElement.style;
     r.setProperty('--primary', c.principal);

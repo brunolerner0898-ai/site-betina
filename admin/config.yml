@@ -22,17 +22,29 @@ collections:
         file: content/aparencia.json
         format: json
         fields:
-          - label: Cores
-            name: cores
+          - label: Estilo do site
+            name: estilo
+            widget: select
+            default: "Padrão (bordô e dourado)"
+            options: ["Padrão (bordô e dourado)", "Azul profissional", "Verde natural", "Grafite elegante", "Personalizado"]
+            hint: "Para VOLTAR AO VISUAL ORIGINAL, escolha 'Padrão (bordô e dourado)' e publique. As cores e fontes abaixo só valem quando o estilo for 'Personalizado'."
+          - label: Personalizado (só vale com o estilo 'Personalizado')
+            name: personalizado
             widget: object
+            collapsed: true
             fields:
-              - { label: Cor principal, name: principal, widget: color, hint: "Botões, títulos em destaque, seção escura e detalhes. Hoje: bordô." }
-              - { label: Cor de destaque, name: destaque, widget: color, hint: "Detalhes em dourado (selo da UFRGS, etapa selecionada)." }
-              - { label: Cor de fundo, name: fundo, widget: color, hint: "Fundo das páginas. Use uma cor bem clara." }
-              - { label: Cor do texto, name: texto, widget: color, hint: "Use uma cor bem escura para o texto ficar legível." }
-          - { label: Fonte dos títulos, name: fonte_titulos, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"] }
-          - { label: Fonte do texto, name: fonte_texto, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"], hint: "Para o texto corrido, as fontes sem serifa são mais fáceis de ler." }
-          - { label: Cantos, name: cantos, widget: select, options: ["Arredondados", "Suaves", "Retos"], hint: "Formato dos cantos de botões, cartões e campos." }
+              - label: Cores
+                name: cores
+                widget: object
+                fields:
+                  - { label: Cor principal, name: principal, widget: color, hint: "Botões, títulos em destaque, seção escura e detalhes. Hoje: bordô." }
+                  - { label: Cor de destaque, name: destaque, widget: color, hint: "Detalhes em dourado (selo da UFRGS, etapa selecionada)." }
+                  - { label: Cor de fundo, name: fundo, widget: color, hint: "Fundo das páginas. Use uma cor bem clara." }
+                  - { label: Cor do texto, name: texto, widget: color, hint: "Use uma cor bem escura para o texto ficar legível." }
+              - { label: Fonte dos títulos, name: fonte_titulos, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"] }
+              - { label: Fonte do texto, name: fonte_texto, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"], hint: "Para o texto corrido, as fontes sem serifa são mais fáceis de ler." }
+              - { label: Cantos, name: cantos, widget: select, options: ["Arredondados", "Suaves", "Retos"], hint: "Formato dos cantos de botões, cartões e campos." }
+
           - label: Seções que aparecem no site
             name: secoes
             widget: object

@@ -152,9 +152,10 @@ No Netlify, na aba **Identity** do projeto, aparecem todos os usuários. Lá dá
 Acesse `https://betinabackes.netlify.app/admin` e entre com seu e-mail e senha. Em **Site** há duas partes:
 
 **Aparência (cores, fontes e seções)**
-- **Cores:** principal (hoje bordô), destaque (dourado), fundo e texto. Os tons mais claros e mais escuros se ajustam sozinhos
-- **Fontes:** uma para os títulos e outra para o texto, entre 11 opções
-- **Cantos:** arredondados, suaves ou retos
+- **Estilo do site:** escolha um estilo pronto:
+  - **Padrão (bordô e dourado)**: o visual original. **Para voltar tudo ao normal, escolha este e publique**
+  - **Azul profissional**, **Verde natural** ou **Grafite elegante**: combinações já testadas
+  - **Personalizado**: usa as cores, fontes e cantos que você escolher no bloco "Personalizado"
 - **Seções:** ligar ou desligar Sobre, Etapas, Serviços, Como funciona, Simulador, Trajetória e Perguntas frequentes (o menu se ajusta sozinho)
 - **Chat do WhatsApp:** mostrar ou esconder
 
