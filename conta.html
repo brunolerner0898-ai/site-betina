@@ -5,29 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Área do cliente · Betina Backes</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F1F4EE; --white:#fff; --ink:#17251E; --muted:#55665C;
-    --basil:#2E6A4C; --saffron:#E3A21A; --line:#C8D2C6;
-    --error:#A0331B; --error-bg:#F7D9D2; --ok-bg:#DCEEDF;
-    --radius-s:4px; --radius-l:18px;
-    --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --paper:#FBF8F8; --white:#fff; --ink:#2B1619; --muted:#6E585B;
+    --primary:#7B1E2E; --accent:#D4A24C; --line:#E2D3D4;
+    --error:#B3261E; --error-bg:#FBE0DC; --ok-bg:#DCEEDF;
+    --radius-s:10px; --radius-l:24px;
+    --font:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:var(--font);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
   a{color:inherit}
-  :focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:2px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
   [hidden]{display:none!important}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}
 
   /* Topo */
-  .nav{border-bottom:1px solid var(--line);background:var(--paper)}
+  .nav{border-bottom:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-  .brand{font-weight:850;font-stretch:75%;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:10px}
-  .brand-mark{width:34px;height:34px;border-radius:50%;background:var(--basil);color:#fff;display:grid;place-items:center;font-size:.85rem;font-stretch:100%;font-weight:800}
+  .brand{font-weight:750;letter-spacing:-.02em;font-size:1.08rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:750;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
   .nav-right{display:flex;align-items:center;gap:18px;font-size:.95rem}
   .nav-right a{text-decoration:none;color:var(--muted);font-weight:500}
   .nav-right a:hover{color:var(--ink)}
@@ -36,72 +39,76 @@
 
   /* Cartão de login */
   .auth{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-  .auth-intro h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:900;font-stretch:62%;line-height:.95;letter-spacing:-.01em;margin-bottom:20px}
+  .auth-intro h1{font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:800;line-height:.95;letter-spacing:-.05em;margin-bottom:20px}
   .auth-intro p{color:var(--muted);font-size:1.1rem;max-width:40ch}
   .perks{list-style:none;margin-top:28px}
   .perks li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-  .perks li::before{content:"";flex:0 0 10px;height:10px;margin-top:9px;border-radius:50%;background:var(--saffron)}
+  .perks li::before{content:"";flex:0 0 10px;height:10px;margin-top:9px;border-radius:50%;background:var(--accent)}
 
-  .card{background:var(--white);border:3px solid var(--ink);border-radius:var(--radius-s);padding:34px;box-shadow:10px 10px 0 var(--basil)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:36px;box-shadow:0 2px 4px rgba(35,20,22,.04),0 30px 60px -24px rgba(35,20,22,.22)}
   .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);margin-bottom:26px}
   .tab{font:inherit;font-weight:700;font-size:1rem;background:none;border:0;padding:12px 0;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
-  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--basil)}
-  .card h2{font-size:1.9rem;font-weight:850;font-stretch:70%;line-height:1.05;margin-bottom:8px}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--primary)}
+  .card h2{font-size:1.7rem;font-weight:750;letter-spacing:-.03em;line-height:1.1;margin-bottom:8px}
   .card .sub{color:var(--muted);margin-bottom:24px}
 
   .field{margin-bottom:18px}
   .field label{display:block;font-weight:650;font-size:.95rem;margin-bottom:6px}
-  .field input{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--paper);color:var(--ink)}
-  .field input:focus{outline:none;border-color:var(--basil);background:#fff}
+  .field input{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--paper);color:var(--ink)}
+  .field input:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(123,30,46,.1)}
   .field.invalid input{border-color:var(--error)}
   .hint{font-size:.83rem;color:var(--muted);margin-top:5px}
   .field.invalid .hint{color:var(--error)}
+  .field.check label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.9rem;color:var(--muted);cursor:pointer}
+  .field.check input{width:18px;height:18px;margin-top:3px;flex-shrink:0;accent-color:var(--primary);padding:0}
+  .field.check a{color:var(--primary)}
   .pw{position:relative}
   .pw input{padding-right:84px}
-  .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:.82rem;font-weight:650;background:none;border:0;padding:8px 10px;cursor:pointer;color:var(--basil)}
+  .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:.82rem;font-weight:650;background:none;border:0;padding:8px 10px;cursor:pointer;color:var(--primary)}
   .row-link{display:flex;justify-content:flex-end;margin:-6px 0 18px}
-  .linkbtn{font:inherit;font-size:.9rem;background:none;border:0;color:var(--basil);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+  .linkbtn{font:inherit;font-size:.9rem;background:none;border:0;color:var(--primary);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font:inherit;font-weight:650;font-size:1rem;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
-  .btn-primary{background:var(--ink);color:#fff;width:100%}
-  .btn-primary:hover{background:var(--basil);border-color:var(--basil)}
-  .btn-ghost{background:transparent;color:var(--ink)}
-  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border-radius:999px;font:inherit;font-weight:650;font-size:.98rem;text-decoration:none;border:1px solid var(--line);cursor:pointer;transition:background .2s,color .2s}
+  .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;width:100%}
+  .btn-primary:hover{background:var(--primary-deep);border-color:var(--primary-deep)}
+  .btn-ghost{background:var(--white);color:var(--ink)}
+  .btn-ghost:hover{background:#F4ECED}
   .btn[disabled]{opacity:.6;cursor:wait}
 
   .msg{padding:12px 14px;border-radius:var(--radius-s);font-size:.93rem;margin-bottom:18px}
   .msg.error{background:var(--error-bg);color:var(--error)}
-  .msg.ok{background:var(--ok-bg);color:#1F4D37}
+  .msg.ok{background:var(--ok-bg);color:#2F5D3A}
 
   .center{max-width:520px;margin:0 auto}
-  .icon-mail{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);display:grid;place-items:center;margin-bottom:18px}
+  .icon-mail{width:64px;height:64px;border-radius:50%;background:#F1DFE2;display:grid;place-items:center;margin-bottom:18px}
 
   /* Área do cliente */
   .area-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-  .area-head h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;font-stretch:62%;line-height:1}
+  .area-head h1{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1}
   .area-head p{color:var(--muted)}
   .account{display:flex;gap:10px;flex-wrap:wrap}
   .account .btn{padding:10px 18px;font-size:.92rem}
 
   .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
-  .search{flex:1 1 260px;font:inherit;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--white)}
-  .search:focus{outline:none;border-color:var(--basil)}
+  .search{flex:1 1 260px;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--white)}
+  .search:focus{outline:none;border-color:var(--primary)}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
-  .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .chip{font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
 
-  .materials{list-style:none;border-top:2px solid var(--ink)}
+  .materials{list-style:none;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:0 24px}
   .mat{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
-  .filetype{width:56px;height:64px;border:2px solid var(--ink);border-radius:3px 14px 3px 3px;display:grid;place-items:end center;padding-bottom:8px;font-size:.72rem;font-weight:800;background:var(--white)}
-  .filetype.link{border-radius:50%;width:56px;height:56px;place-items:center;padding:0;background:var(--ok-bg);border-color:var(--basil)}
-  .mat h3{font-size:1.3rem;font-weight:750;font-stretch:85%;line-height:1.2}
+  .mat:last-child{border-bottom:0}
+  .filetype{width:52px;height:60px;border:1px solid var(--line);border-radius:6px 14px 6px 6px;color:var(--primary);display:grid;place-items:end center;padding-bottom:8px;font-size:.72rem;font-weight:800;background:var(--white)}
+  .filetype.link{border-radius:50%;width:56px;height:56px;place-items:center;padding:0;background:#F1DFE2;border-color:var(--primary)}
+  .mat h3{font-size:1.12rem;font-weight:700;letter-spacing:-.015em;line-height:1.3}
   .mat p{color:var(--muted);font-size:.95rem;margin-top:4px;max-width:70ch}
-  .meta{font-size:.82rem;color:var(--basil);font-weight:600;margin-top:6px}
+  .meta{font-size:.82rem;color:var(--primary);font-weight:600;margin-top:6px}
   .mat .btn{padding:11px 20px;font-size:.92rem;white-space:nowrap}
   .empty{padding:50px 0;text-align:center;color:var(--muted)}
 
   .panel{background:var(--white);border:1.5px solid var(--line);border-radius:var(--radius-l);padding:28px;margin-bottom:30px;max-width:520px}
-  .panel h2{font-size:1.5rem;font-weight:800;font-stretch:75%;margin-bottom:14px}
+  .panel h2{font-size:1.3rem;font-weight:750;letter-spacing:-.02em;margin-bottom:14px}
   .panel .btns{display:flex;gap:10px}
   .panel .btn-primary{width:auto}
 
@@ -111,7 +118,7 @@
 
   @media (max-width:900px){
     .auth{grid-template-columns:1fr;gap:40px}
-    .card{padding:24px;box-shadow:6px 6px 0 var(--basil)}
+    .card{padding:24px}
   }
   @media (max-width:600px){
     main{padding:36px 0 70px}
@@ -126,7 +133,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a href="/" class="brand"><span class="brand-mark" id="brandMark">BB</span><span id="brandName">Betina Backes</span></a>
+    <a href="/" class="brand"><span class="brand-mark" id="brandMark">BB</span><span><span id="brandName">Betina Backes</span><small style="display:block;font-size:.72rem;font-weight:500;color:var(--muted);margin-top:-3px">Engenharia de Alimentos</small></span></a>
     <div class="nav-right">
       <a href="/" class="hide-sm">Voltar ao site</a>
       <a href="/#contato">Fale comigo</a>
@@ -173,6 +180,7 @@
           <div class="field"><label for="suPass">Senha</label>
             <div class="pw"><input id="suPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-pw" aria-label="Mostrar senha">Mostrar</button></div>
             <p class="hint always">Mínimo de 8 caracteres.</p></div>
+          <div class="field check"><label><input id="suTerms" type="checkbox" required> Li e concordo com a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label><p class="hint" hidden>Para criar a conta, é preciso concordar com a Política de Privacidade.</p></div>
           <button class="btn btn-primary" type="submit">Criar conta</button>
         </form>
       </div>
@@ -182,7 +190,7 @@
     <section class="center" id="vCheckEmail" hidden>
       <div class="card">
         <div class="icon-mail" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2E6A4C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7B1E2E" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         </div>
         <h2>Confirme seu e-mail</h2>
         <p class="sub">Enviamos um link de confirmação para <b id="sentTo"></b>. Clique nele para ativar sua conta. Se não encontrar, olhe a caixa de spam.</p>
@@ -264,7 +272,7 @@
   </div>
 </main>
 
-<footer><div class="wrap" id="footer">© Betina Backes</div></footer>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span id="footer">© Betina Backes</span><a href="privacidade.html">Política de Privacidade</a></div></footer>
 
 <script>
 /* =========================================================
@@ -285,8 +293,8 @@ fetch('content/site.json').then(r => r.json()).then(d => {
   $('brandName').textContent = n;
   $('brandMark').textContent = (d.hero.nome[0] || '') + (d.hero.sobrenome[0] || '');
   $('footer').textContent = `© ${new Date().getFullYear()} ${n}`;
-  if (d.cores?.principal) document.documentElement.style.setProperty('--basil', d.cores.principal);
-  if (d.cores?.destaque) document.documentElement.style.setProperty('--saffron', d.cores.destaque);
+  if (d.cores?.principal) document.documentElement.style.setProperty('--primary', d.cores.principal);
+  if (d.cores?.destaque) document.documentElement.style.setProperty('--accent', d.cores.destaque);
 }).catch(() => {});
 
 /* ---------- Telas ---------- */
@@ -386,8 +394,8 @@ $('formLogin').addEventListener('submit', async e => {
 /* ---------- Criar conta ---------- */
 $('formSignup').addEventListener('submit', async e => {
   e.preventDefault();
-  const f = {name: $('suName'), email: $('suEmail'), pass: $('suPass')};
-  const bad = {name: !f.name.value.trim(), email: !emailOk(f.email.value.trim()), pass: f.pass.value.length < 8};
+  const f = {name: $('suName'), email: $('suEmail'), pass: $('suPass'), terms: $('suTerms')};
+  const bad = {name: !f.name.value.trim(), email: !emailOk(f.email.value.trim()), pass: f.pass.value.length < 8, terms: !f.terms.checked};
   Object.keys(f).forEach(k => {
     const field = f[k].closest('.field'); field.classList.toggle('invalid', bad[k]);
     const h = field.querySelector('.hint:not(.always)'); if (h) h.hidden = !bad[k];
@@ -397,7 +405,7 @@ $('formSignup').addEventListener('submit', async e => {
   msg('signupMsg', ''); busy(e.target, true);
   const email = f.email.value.trim();
   try {
-    const user = await api('/signup', {method: 'POST', body: {email, password: f.pass.value, data: {full_name: f.name.value.trim()}}});
+    const user = await api('/signup', {method: 'POST', body: {email, password: f.pass.value, data: {full_name: f.name.value.trim(), aceite_privacidade: new Date().toISOString()}}});
     if (user.confirmed_at) {   // confirmação automática ligada no Netlify
       saveSession(await api('/token', {method: 'POST', form: true, body: {grant_type: 'password', username: email, password: f.pass.value}}));
       e.target.reset(); await openArea();
@@ -407,7 +415,7 @@ $('formSignup').addEventListener('submit', async e => {
   } catch (err) { msg('signupMsg', err.message); }
   busy(e.target, false);
 });
-['suName', 'suEmail', 'suPass'].forEach(id => $(id).addEventListener('input', () => {
+['suName', 'suEmail', 'suPass', 'suTerms'].forEach(id => $(id).addEventListener('input', () => {
   const field = $(id).closest('.field'); field.classList.remove('invalid');
   const h = field.querySelector('.hint:not(.always)'); if (h) h.hidden = true;
 }));
@@ -533,7 +541,7 @@ function renderMaterials() {
     const ext = m.arquivo ? m.arquivo.split('.').pop().toUpperCase().slice(0, 4) : '';
     const icon = m.arquivo
       ? `<div class="filetype" aria-hidden="true">${esc(ext)}</div>`
-      : `<div class="filetype link" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A4C" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>`;
+      : `<div class="filetype link" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B1E2E" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>`;
     const meta = [m.categoria, m.data && new Date(m.data + 'T12:00').toLocaleDateString('pt-BR')].filter(Boolean).join(' · ');
     const action = m.arquivo
       ? `<button class="btn btn-ghost" type="button" data-file="${esc(m.arquivo)}">Baixar</button>`

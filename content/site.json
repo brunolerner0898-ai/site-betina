@@ -1,65 +1,134 @@
 {
   "seo": {
-    "titulo": "Betina Backes · Engenheira de Alimentos",
-    "descricao": "Betina Backes, engenheira de alimentos em Porto Alegre (RS): desenvolvimento de produtos, controle de qualidade e segurança de alimentos."
+    "titulo": "Betina Backes · Engenheira de Alimentos em Porto Alegre",
+    "descricao": "Engenheira de alimentos formada pela UFRGS. Desenvolvimento de produtos, Boas Práticas, APPCC, rotulagem e gestão da produção. Atendimento em Porto Alegre e online."
   },
   "cores": {
-    "principal": "#2E6A4C",
-    "destaque": "#E3A21A"
+    "principal": "#7B1E2E",
+    "destaque": "#D4A24C"
   },
   "hero": {
     "local": "Porto Alegre, RS · presencial e online",
     "nome": "Betina",
     "sobrenome": "Backes",
-    "texto": "Engenheira de alimentos. Desenvolvo produtos, organizo processos e garanto que o que chega à mesa seja seguro.",
+    "titulo": "Seu produto seguro, dentro da lei",
+    "titulo_destaque": "e pronto para a prateleira.",
+    "texto": "Sou Betina Backes, engenheira de alimentos formada pela UFRGS. Ajudo indústrias e produtores a desenvolver produtos, organizar a produção e cumprir as exigências sanitárias.",
     "botao_principal": "Solicitar orçamento",
-    "botao_secundario": "Ver como trabalho"
+    "botao_secundario": "Como funciona"
   },
   "rotulo": {
     "titulo": "Informação profissional",
     "porcao": "Porção: 1 projeto",
-    "rendimento": "Rendimento: excelente",
-    "competencias": [
-      { "nome": "Segurança de alimentos", "valor": 100 },
-      { "nome": "Controle de qualidade", "valor": 95 },
-      { "nome": "Desenvolvimento de produtos", "valor": 90 },
-      { "nome": "Processos industriais", "valor": 85 },
-      { "nome": "Rotulagem e legislação", "valor": 90 }
+    "rendimento": "Presencial e online",
+    "itens": [
+      {
+        "nome": "Formação",
+        "valor": "Engenharia de Alimentos, UFRGS"
+      },
+      {
+        "nome": "Experiência atual",
+        "valor": "Gestão de toda a produção, Bella Gula"
+      },
+      {
+        "nome": "Boas Práticas",
+        "valor": "Manual de BPF, POPs e APPCC"
+      },
+      {
+        "nome": "Produtos",
+        "valor": "Desenvolvimento e formulação"
+      },
+      {
+        "nome": "Rotulagem",
+        "valor": "Tabela nutricional e alergênicos"
+      },
+      {
+        "nome": "Atendimento",
+        "valor": "Porto Alegre e online"
+      }
     ],
-    "ingredientes": "rigor técnico, curiosidade científica, Boas Práticas de Fabricação, APPCC, análise sensorial, comunicação clara.",
+    "ingredientes": "rigor técnico, curiosidade científica, organização, Boas Práticas de Fabricação, comunicação clara.",
     "contem": "atenção aos detalhes.",
     "nao_contem": "atalhos."
   },
   "sobre": {
     "titulo": "Ciência que vira produto na prateleira",
-    "destaque": "Sou engenheira de alimentos formada pela UFRGS e trabalho na ponte entre o laboratório e a linha de produção.",
+    "destaque": "Sou engenheira de alimentos formada pela UFRGS e hoje sou responsável por gerenciar toda a produção da fábrica da Bella Gula.",
     "paragrafos": [
-      { "texto": "Ajudo indústrias, pequenos produtores e marcas a criar alimentos que sejam gostosos, estáveis e dentro da lei. Isso passa por formular receitas, escolher processos, definir controles de qualidade e montar a documentação que a fiscalização vai pedir." },
-      { "texto": "Gosto de traduzir o técnico para o dia a dia: um manual de Boas Práticas só funciona quando a equipe entende e consegue seguir." }
+      {
+        "texto": "No dia a dia, coordeno a equipe, planejo a produção e garanto que cada lote siga as Boas Práticas e o padrão de qualidade da empresa, com excelência do recebimento da matéria-prima até o produto final."
+      },
+      {
+        "texto": "Levo essa experiência de chão de fábrica para outras empresas: ajudo a criar produtos, organizar processos e montar a documentação que a fiscalização vai pedir, de um jeito que a equipe entende e consegue seguir."
+      }
     ],
     "foto": "",
-    "numeros": [
-      { "valor": 40, "texto": "projetos acompanhados" },
-      { "valor": 15, "texto": "empresas atendidas" },
-      { "valor": 6, "texto": "anos de experiência" }
-    ]
+    "numeros": []
   },
   "etapas": {
     "titulo": "Do campo à prateleira",
     "destaque": "Atuo em todas as etapas da produção de um alimento. Clique em uma etapa para ver o que faço nela.",
     "lista": [
-      { "titulo": "Matéria-prima", "descricao": "Tudo começa na escolha certa do que entra na fábrica. Um ingrediente fora do padrão compromete o produto inteiro.",
-        "itens": ["Especificação técnica de ingredientes", "Qualificação e auditoria de fornecedores", "Critérios de recebimento e inspeção", "Rastreabilidade de lotes"] },
-      { "titulo": "Formulação", "descricao": "É onde a receita vira ciência: equilibrar sabor, textura, custo, valor nutricional e vida útil.",
-        "itens": ["Desenvolvimento e ajuste de receitas", "Substituição de ingredientes e redução de açúcar, sal e gordura", "Testes de bancada e análise sensorial", "Cálculo de custo por unidade"] },
-      { "titulo": "Processamento", "descricao": "Transformar a receita em produção em escala, com repetibilidade e eficiência.",
-        "itens": ["Definição de parâmetros de processo (tempo, temperatura, pressão)", "Dimensionamento de tratamentos térmicos", "Fluxogramas e layout de produção", "Redução de perdas e desperdícios"] },
-      { "titulo": "Qualidade", "descricao": "Garantir que cada lote saia igual ao anterior e seguro para consumo.",
-        "itens": ["Plano APPCC e pontos críticos de controle", "Análises físico-químicas e microbiológicas", "Tratamento de não conformidades", "Indicadores e melhoria contínua"] },
-      { "titulo": "Embalagem", "descricao": "A embalagem protege o alimento e conversa com o consumidor. Os dois lados precisam estar certos.",
-        "itens": ["Escolha do material conforme o produto", "Rotulagem nutricional e de alergênicos", "Rotulagem frontal conforme a ANVISA", "Revisão final de arte e informações"] },
-      { "titulo": "Prateleira", "descricao": "O trabalho continua depois que o produto sai da fábrica.",
-        "itens": ["Estudos de vida de prateleira", "Orientação de armazenamento e transporte", "Atendimento a reclamações e recolhimentos", "Preparação para fiscalizações"] }
+      {
+        "titulo": "Matéria-prima",
+        "descricao": "Tudo começa na escolha certa do que entra na fábrica. Um ingrediente fora do padrão compromete o produto inteiro.",
+        "itens": [
+          "Especificação técnica de ingredientes",
+          "Qualificação e auditoria de fornecedores",
+          "Critérios de recebimento e inspeção",
+          "Rastreabilidade de lotes"
+        ]
+      },
+      {
+        "titulo": "Formulação",
+        "descricao": "É onde a receita vira ciência: equilibrar sabor, textura, custo, valor nutricional e vida útil.",
+        "itens": [
+          "Desenvolvimento e ajuste de receitas",
+          "Substituição de ingredientes e redução de açúcar, sal e gordura",
+          "Testes de bancada e análise sensorial",
+          "Cálculo de custo por unidade"
+        ]
+      },
+      {
+        "titulo": "Processamento",
+        "descricao": "Transformar a receita em produção em escala, com repetibilidade e eficiência.",
+        "itens": [
+          "Definição de parâmetros de processo (tempo, temperatura, pressão)",
+          "Dimensionamento de tratamentos térmicos",
+          "Fluxogramas e layout de produção",
+          "Redução de perdas e desperdícios"
+        ]
+      },
+      {
+        "titulo": "Qualidade",
+        "descricao": "Garantir que cada lote saia igual ao anterior e seguro para consumo.",
+        "itens": [
+          "Plano APPCC e pontos críticos de controle",
+          "Análises físico-químicas e microbiológicas",
+          "Tratamento de não conformidades",
+          "Indicadores e melhoria contínua"
+        ]
+      },
+      {
+        "titulo": "Embalagem",
+        "descricao": "A embalagem protege o alimento e conversa com o consumidor. Os dois lados precisam estar certos.",
+        "itens": [
+          "Escolha do material conforme o produto",
+          "Rotulagem nutricional e de alergênicos",
+          "Rotulagem frontal conforme a ANVISA",
+          "Revisão final de arte e informações"
+        ]
+      },
+      {
+        "titulo": "Prateleira",
+        "descricao": "O trabalho continua depois que o produto sai da fábrica.",
+        "itens": [
+          "Estudos de vida de prateleira",
+          "Orientação de armazenamento e transporte",
+          "Atendimento a reclamações e recolhimentos",
+          "Preparação para fiscalizações"
+        ]
+      }
     ]
   },
   "servicos": {
@@ -67,11 +136,75 @@
     "destaque": "Atendo indústrias de todos os portes, cozinhas industriais e quem está tirando um produto do papel.",
     "botao": "Conversar sobre meu projeto",
     "lista": [
-      { "titulo": "Desenvolvimento de novos produtos", "descricao": "Da ideia ao lote-piloto: formulação, testes em bancada, ajuste de sabor e textura, cálculo de custo e escalonamento para a produção.", "tags": ["Formulação", "Lote-piloto", "Análise sensorial", "Custos"] },
-      { "titulo": "Boas Práticas e APPCC", "descricao": "Elaboração do Manual de Boas Práticas, POPs e plano APPCC, com treinamento da equipe para que os procedimentos sejam seguidos na rotina.", "tags": ["Manual de BPF", "POPs", "APPCC", "Treinamentos"] },
-      { "titulo": "Rotulagem nutricional", "descricao": "Tabela nutricional, lista de ingredientes, alergênicos e rotulagem frontal conforme as normas da ANVISA, com revisão completa da embalagem.", "tags": ["Tabela nutricional", "Alergênicos", "Rotulagem frontal"] },
-      { "titulo": "Controle de qualidade", "descricao": "Definição de especificações, planos de amostragem, análises físico-químicas e microbiológicas e acompanhamento de indicadores.", "tags": ["Especificações", "Microbiologia", "Indicadores"] },
-      { "titulo": "Regularização e consultoria", "descricao": "Orientação para registro de produtos e estabelecimentos junto aos órgãos competentes e preparação para auditorias e fiscalizações.", "tags": ["ANVISA", "MAPA", "Auditorias"] }
+      {
+        "titulo": "Desenvolvimento de novos produtos",
+        "descricao": "Da ideia ao lote-piloto: formulação, testes em bancada, ajuste de sabor e textura, cálculo de custo e escalonamento para a produção.",
+        "tags": [
+          "Formulação",
+          "Lote-piloto",
+          "Análise sensorial",
+          "Custos"
+        ]
+      },
+      {
+        "titulo": "Boas Práticas e APPCC",
+        "descricao": "Elaboração do Manual de Boas Práticas, POPs e plano APPCC, com treinamento da equipe para que os procedimentos sejam seguidos na rotina.",
+        "tags": [
+          "Manual de BPF",
+          "POPs",
+          "APPCC",
+          "Treinamentos"
+        ]
+      },
+      {
+        "titulo": "Rotulagem nutricional",
+        "descricao": "Tabela nutricional, lista de ingredientes, alergênicos e rotulagem frontal conforme as normas da ANVISA, com revisão completa da embalagem.",
+        "tags": [
+          "Tabela nutricional",
+          "Alergênicos",
+          "Rotulagem frontal"
+        ]
+      },
+      {
+        "titulo": "Controle de qualidade",
+        "descricao": "Definição de especificações, planos de amostragem, análises físico-químicas e microbiológicas e acompanhamento de indicadores.",
+        "tags": [
+          "Especificações",
+          "Microbiologia",
+          "Indicadores"
+        ]
+      },
+      {
+        "titulo": "Regularização e consultoria",
+        "descricao": "Orientação para registro de produtos e estabelecimentos junto aos órgãos competentes e preparação para auditorias e fiscalizações.",
+        "tags": [
+          "ANVISA",
+          "MAPA",
+          "Auditorias"
+        ]
+      }
+    ]
+  },
+  "como_funciona": {
+    "titulo": "Como funciona",
+    "destaque": "Um processo simples e transparente, do primeiro contato ao resultado.",
+    "passos": [
+      {
+        "titulo": "Conversa inicial",
+        "descricao": "Você me conta sobre o seu produto, a sua estrutura e o que precisa resolver."
+      },
+      {
+        "titulo": "Diagnóstico",
+        "descricao": "Analiso a produção, presencialmente ou por videochamada, e levanto o que precisa ser feito."
+      },
+      {
+        "titulo": "Proposta",
+        "descricao": "Você recebe um plano com escopo, prazos e valor definidos antes de começarmos."
+      },
+      {
+        "titulo": "Execução e acompanhamento",
+        "descricao": "Coloco o plano em prática junto com a sua equipe e acompanho até o resultado."
+      }
     ]
   },
   "simulador": {
@@ -83,8 +216,48 @@
     "titulo": "Trajetória",
     "destaque": "Formação e experiências que moldaram meu jeito de trabalhar.",
     "lista": [
-      { "periodo": "Experiência", "cargo": "Encarregada da Produção", "local": "Bella Gula", "descricao": "Coordenação da rotina de produção: organização da equipe, cumprimento das Boas Práticas e padrão de qualidade em cada lote." },
-      { "periodo": "Formação", "cargo": "Engenharia de Alimentos", "local": "Universidade Federal do Rio Grande do Sul (UFRGS)", "descricao": "Formação em operações unitárias, microbiologia, química e tecnologia de alimentos." }
+      {
+        "periodo": "Atual",
+        "cargo": "Encarregada da Produção",
+        "local": "Bella Gula",
+        "descricao": "Responsável por gerenciar toda a produção da fábrica com excelência: coordenação da equipe, planejamento, cumprimento das Boas Práticas e padrão de qualidade em cada lote."
+      },
+      {
+        "periodo": "Formação",
+        "cargo": "Engenharia de Alimentos",
+        "local": "Universidade Federal do Rio Grande do Sul (UFRGS)",
+        "descricao": "Formação em operações unitárias, microbiologia, química e tecnologia de alimentos."
+      }
+    ]
+  },
+  "faq": {
+    "titulo": "Perguntas frequentes",
+    "destaque": "Não encontrou sua dúvida? Fale comigo pelo WhatsApp ou pelo formulário.",
+    "perguntas": [
+      {
+        "pergunta": "Você atende fora de Porto Alegre?",
+        "resposta": "Sim. Presencialmente, atendo em Porto Alegre. Para outras cidades, o atendimento é online, por videochamada, e-mail e WhatsApp."
+      },
+      {
+        "pergunta": "Como funciona o orçamento?",
+        "resposta": "Cada projeto é diferente. Depois da conversa inicial e do diagnóstico, envio uma proposta com escopo, prazos e valor definidos. Você só decide depois de saber exatamente o que será feito."
+      },
+      {
+        "pergunta": "Quanto tempo leva um projeto?",
+        "resposta": "Depende do trabalho. Uma revisão de rótulo é mais rápida; um Manual de Boas Práticas ou o desenvolvimento de um produto novo leva mais tempo. O prazo fica definido na proposta."
+      },
+      {
+        "pergunta": "Atende pequenos produtores e quem está começando?",
+        "resposta": "Sim. Atendo desde quem está tirando o primeiro produto do papel até indústrias que já estão em funcionamento."
+      },
+      {
+        "pergunta": "Minha empresa precisa de Manual de Boas Práticas?",
+        "resposta": "Na maioria dos casos, sim: quem produz ou manipula alimentos precisa seguir as Boas Práticas e ter a documentação exigida pela vigilância sanitária. No diagnóstico eu avalio o seu caso e indico o que é obrigatório."
+      },
+      {
+        "pergunta": "A área do cliente é paga?",
+        "resposta": "Não. O cadastro é gratuito e dá acesso aos materiais exclusivos, como checklists e guias."
+      }
     ]
   },
   "contato": {
@@ -94,6 +267,7 @@
     "whatsapp": "5551000000000",
     "whatsapp_exibicao": "(51) 00000-0000",
     "linkedin": "",
-    "instagram": ""
+    "instagram": "",
+    "whatsapp_mensagem": "Olá, Betina! Vim pelo site e gostaria de conversar sobre um projeto."
   }
 }

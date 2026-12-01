@@ -33,9 +33,11 @@ collections:
             widget: object
             fields:
               - { label: Local de atendimento, name: local, widget: string, required: false }
-              - { label: Nome, name: nome, widget: string }
-              - { label: Sobrenome, name: sobrenome, widget: string }
-              - { label: Frase de apresentação, name: texto, widget: text }
+              - { label: Nome (aparece no menu), name: nome, widget: string }
+              - { label: Sobrenome (aparece no menu), name: sobrenome, widget: string }
+              - { label: Título principal, name: titulo, widget: string, hint: "Ex.: Seu produto seguro, dentro da lei" }
+              - { label: Continuação do título (em destaque), name: titulo_destaque, widget: string, hint: "Ex.: e pronto para a prateleira." }
+              - { label: Texto de apresentação, name: texto, widget: text }
               - { label: Texto do botão principal, name: botao_principal, widget: string }
               - { label: Texto do botão secundário, name: botao_secundario, widget: string }
 
@@ -46,14 +48,14 @@ collections:
             fields:
               - { label: Título, name: titulo, widget: string }
               - { label: Porção, name: porcao, widget: string }
-              - { label: Rendimento, name: rendimento, widget: string }
-              - label: Competências
-                name: competencias
+              - { label: Texto ao lado da porção, name: rendimento, widget: string }
+              - label: Informações
+                name: itens
                 widget: list
-                summary: "{{fields.nome}} ({{fields.valor}}%)"
+                summary: "{{fields.nome}}: {{fields.valor}}"
                 fields:
-                  - { label: Nome, name: nome, widget: string }
-                  - { label: Porcentagem, name: valor, widget: number, value_type: int, min: 0, max: 100 }
+                  - { label: Informação, name: nome, widget: string, hint: "Ex.: Formação" }
+                  - { label: Detalhe, name: valor, widget: string, hint: "Ex.: Engenharia de Alimentos, UFRGS" }
               - { label: Ingredientes, name: ingredientes, widget: text, required: false }
               - { label: Contém, name: contem, widget: string, required: false }
               - { label: Não contém, name: nao_contem, widget: string, required: false }
@@ -115,6 +117,38 @@ collections:
                   - { label: Descrição, name: descricao, widget: text }
                   - { label: Etiquetas, name: tags, widget: list, required: false, hint: "Separe por vírgula." }
 
+          - label: Como funciona
+            name: como_funciona
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+              - label: Passos
+                name: passos
+                widget: list
+                summary: "{{fields.titulo}}"
+                hint: "Deixe vazio para esconder esta seção."
+                fields:
+                  - { label: Título do passo, name: titulo, widget: string }
+                  - { label: Descrição, name: descricao, widget: text }
+
+          - label: Perguntas frequentes
+            name: faq
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+              - label: Perguntas
+                name: perguntas
+                widget: list
+                summary: "{{fields.pergunta}}"
+                hint: "Deixe vazio para esconder esta seção."
+                fields:
+                  - { label: Pergunta, name: pergunta, widget: string }
+                  - { label: Resposta, name: resposta, widget: text }
+
           - label: Simulador de pasteurização
             name: simulador
             widget: object
@@ -151,6 +185,7 @@ collections:
               - { label: E-mail, name: email, widget: string, hint: "As mensagens do formulário vão para este e-mail." }
               - { label: WhatsApp (só números, com 55 e DDD), name: whatsapp, widget: string, required: false, hint: "Ex.: 5551999998888" }
               - { label: WhatsApp (como aparece no site), name: whatsapp_exibicao, widget: string, required: false, hint: "Ex.: (51) 99999-8888" }
+              - { label: Mensagem inicial do WhatsApp, name: whatsapp_mensagem, widget: string, required: false, hint: "Texto que já aparece escrito quando o cliente clica no botão do WhatsApp." }
               - { label: Link do LinkedIn, name: linkedin, widget: string, required: false, hint: "Ex.: https://www.linkedin.com/in/seu-perfil" }
               - { label: Usuário do Instagram, name: instagram, widget: string, required: false, hint: "Ex.: betinabackes (sem @)" }
 

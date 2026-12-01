@@ -17,6 +17,9 @@ Depois de pronto:
 |---|---|
 | `index.html` | O site |
 | `conta.html` | Cadastro, login, recuperação de senha e área do cliente |
+| `privacidade.html` | Política de Privacidade (LGPD) |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícone do site na aba do navegador e no celular |
+| `og.jpg` | Imagem que aparece quando o link é compartilhado no WhatsApp |
 | `content/site.json` | Todos os textos do site (editados pelo painel) |
 | `privado/materiais.json` | Lista de materiais exclusivos (editada pelo painel) |
 | `privado/arquivos/` | Arquivos exclusivos. **Ninguém acessa direto**, só pela área do cliente |
@@ -86,6 +89,23 @@ Em **Identity → Emails**, edite cada modelo e preencha o **Path to template**:
 3. Você coloca o papel `admin` nela (Passo 4, item 3)
 4. Ela acessa `/admin`, faz login com o mesmo e-mail e senha, e pronto
 
+## Passo 7: Receber as mensagens do formulário
+
+O formulário de contato usa o **Netlify Forms**, que é grátis e não gasta créditos.
+
+1. No Netlify, abra o projeto, use **Find a setting** e procure **Forms**
+2. Se aparecer **Enable form detection** (ativar detecção de formulários), clique
+3. **Importante:** depois de ativar, faça um novo envio dos arquivos no GitHub (ou, no Netlify, **Deploys → Trigger deploy**). O Netlify só reconhece o formulário num deploy feito depois de ativar
+4. Em **Forms → Form notifications** (notificações), adicione uma notificação por **e-mail** com o e-mail da Betina
+
+**Teste:** envie uma mensagem pelo site. Ela deve aparecer em **Forms** no Netlify e chegar no e-mail da Betina.
+
+## Passo 8: Conferir a prévia no WhatsApp
+
+A imagem de prévia está configurada para o endereço **betinabackes.netlify.app**. Se o endereço do site for outro (ou quando tiver domínio próprio), troque `betinabackes.netlify.app` pelo endereço novo nas linhas `og:url` e `og:image` do `index.html`.
+
+Para testar, mande o link do site para você mesmo no WhatsApp. Deve aparecer um cartão bordô com o título.
+
 ---
 
 ## Como funciona para o cliente
@@ -123,12 +143,18 @@ No Netlify, na aba **Identity** do projeto, aparecem todos os usuários. Lá dá
 
 ## Ainda falta preencher (pelo painel)
 
-- [ ] Foto (Sobre → Foto)
-- [ ] E-mail e WhatsApp reais (Contato)
+- [ ] Foto profissional (Sobre → Foto)
+- [ ] E-mail e WhatsApp reais (Contato). O botão flutuante do WhatsApp usa esse número
 - [ ] LinkedIn e Instagram (Contato). Se ficarem vazios, não aparecem no site
-- [ ] Números reais (Sobre → Números). Se apagar todos, a parte some
-- [ ] Períodos da trajetória
+- [ ] Registro profissional (CREA ou CRQ). Pode entrar como uma linha nova no rótulo (Rótulo → Informações)
+- [ ] **A Betina revisar** os textos de "Como funciona" e "Perguntas frequentes"
+- [ ] Números reais, se ela quiser (Sobre → Números). Hoje está vazio, então a parte não aparece
+- [ ] Ano de formatura (Trajetória)
 - [ ] Materiais reais da área do cliente
+
+## Créditos do Netlify
+
+O plano grátis tem **300 créditos por mês** e cada publicação (deploy) gasta **15 créditos**, ou seja, cerca de **20 publicações por mês**. Cada envio de arquivos pelo GitHub e cada clique em **Publicar** no painel conta como uma publicação. Vale juntar várias alterações e publicar de uma vez.
 
 ---
 
