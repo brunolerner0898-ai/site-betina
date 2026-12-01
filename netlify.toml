@@ -1,0 +1,33 @@
+# Configuração do Netlify
+
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  # Os materiais privados vão junto com a função (e só ela consegue ler)
+  included_files = ["privado/**"]
+
+# Bloqueia o acesso direto aos materiais privados e ao código das funções
+[[redirects]]
+  from = "/privado/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Endereços amigáveis para a área do cliente
+[[redirects]]
+  from = "/entrar"
+  to = "/conta.html"
+  status = 301
+
+[[redirects]]
+  from = "/cadastro"
+  to = "/conta.html?criar"
+  status = 301

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Área do cliente · Betina Backes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F4EE; --white:#fff; --ink:#17251E; --muted:#55665C;
+    --basil:#2E6A4C; --saffron:#E3A21A; --line:#C8D2C6;
+    --error:#A0331B; --error-bg:#F7D9D2; --ok-bg:#DCEEDF;
+    --radius-s:4px; --radius-l:18px;
+    --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:2px}
+  [hidden]{display:none!important}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}
+
+  /* Topo */
+  .nav{border-bottom:1px solid var(--line);background:var(--paper)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{font-weight:850;font-stretch:75%;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand-mark{width:34px;height:34px;border-radius:50%;background:var(--basil);color:#fff;display:grid;place-items:center;font-size:.85rem;font-stretch:100%;font-weight:800}
+  .nav-right{display:flex;align-items:center;gap:18px;font-size:.95rem}
+  .nav-right a{text-decoration:none;color:var(--muted);font-weight:500}
+  .nav-right a:hover{color:var(--ink)}
+
+  main{flex:1;padding:60px 0 90px}
+
+  /* Cartão de login */
+  .auth{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .auth-intro h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:900;font-stretch:62%;line-height:.95;letter-spacing:-.01em;margin-bottom:20px}
+  .auth-intro p{color:var(--muted);font-size:1.1rem;max-width:40ch}
+  .perks{list-style:none;margin-top:28px}
+  .perks li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .perks li::before{content:"";flex:0 0 10px;height:10px;margin-top:9px;border-radius:50%;background:var(--saffron)}
+
+  .card{background:var(--white);border:3px solid var(--ink);border-radius:var(--radius-s);padding:34px;box-shadow:10px 10px 0 var(--basil)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);margin-bottom:26px}
+  .tab{font:inherit;font-weight:700;font-size:1rem;background:none;border:0;padding:12px 0;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--basil)}
+  .card h2{font-size:1.9rem;font-weight:850;font-stretch:70%;line-height:1.05;margin-bottom:8px}
+  .card .sub{color:var(--muted);margin-bottom:24px}
+
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:650;font-size:.95rem;margin-bottom:6px}
+  .field input{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--paper);color:var(--ink)}
+  .field input:focus{outline:none;border-color:var(--basil);background:#fff}
+  .field.invalid input{border-color:var(--error)}
+  .hint{font-size:.83rem;color:var(--muted);margin-top:5px}
+  .field.invalid .hint{color:var(--error)}
+  .pw{position:relative}
+  .pw input{padding-right:84px}
+  .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:.82rem;font-weight:650;background:none;border:0;padding:8px 10px;cursor:pointer;color:var(--basil)}
+  .row-link{display:flex;justify-content:flex-end;margin:-6px 0 18px}
+  .linkbtn{font:inherit;font-size:.9rem;background:none;border:0;color:var(--basil);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font:inherit;font-weight:650;font-size:1rem;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+  .btn-primary{background:var(--ink);color:#fff;width:100%}
+  .btn-primary:hover{background:var(--basil);border-color:var(--basil)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .btn[disabled]{opacity:.6;cursor:wait}
+
+  .msg{padding:12px 14px;border-radius:var(--radius-s);font-size:.93rem;margin-bottom:18px}
+  .msg.error{background:var(--error-bg);color:var(--error)}
+  .msg.ok{background:var(--ok-bg);color:#1F4D37}
+
+  .center{max-width:520px;margin:0 auto}
+  .icon-mail{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);display:grid;place-items:center;margin-bottom:18px}
+
+  /* Área do cliente */
+  .area-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+  .area-head h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;font-stretch:62%;line-height:1}
+  .area-head p{color:var(--muted)}
+  .account{display:flex;gap:10px;flex-wrap:wrap}
+  .account .btn{padding:10px 18px;font-size:.92rem}
+
+  .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+  .search{flex:1 1 260px;font:inherit;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--white)}
+  .search:focus{outline:none;border-color:var(--basil)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  .materials{list-style:none;border-top:2px solid var(--ink)}
+  .mat{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+  .filetype{width:56px;height:64px;border:2px solid var(--ink);border-radius:3px 14px 3px 3px;display:grid;place-items:end center;padding-bottom:8px;font-size:.72rem;font-weight:800;background:var(--white)}
+  .filetype.link{border-radius:50%;width:56px;height:56px;place-items:center;padding:0;background:var(--ok-bg);border-color:var(--basil)}
+  .mat h3{font-size:1.3rem;font-weight:750;font-stretch:85%;line-height:1.2}
+  .mat p{color:var(--muted);font-size:.95rem;margin-top:4px;max-width:70ch}
+  .meta{font-size:.82rem;color:var(--basil);font-weight:600;margin-top:6px}
+  .mat .btn{padding:11px 20px;font-size:.92rem;white-space:nowrap}
+  .empty{padding:50px 0;text-align:center;color:var(--muted)}
+
+  .panel{background:var(--white);border:1.5px solid var(--line);border-radius:var(--radius-l);padding:28px;margin-bottom:30px;max-width:520px}
+  .panel h2{font-size:1.5rem;font-weight:800;font-stretch:75%;margin-bottom:14px}
+  .panel .btns{display:flex;gap:10px}
+  .panel .btn-primary{width:auto}
+
+  .loading{text-align:center;color:var(--muted);padding:80px 0}
+
+  footer{border-top:1px solid var(--line);padding:24px 0;font-size:.88rem;color:var(--muted)}
+
+  @media (max-width:900px){
+    .auth{grid-template-columns:1fr;gap:40px}
+    .card{padding:24px;box-shadow:6px 6px 0 var(--basil)}
+  }
+  @media (max-width:600px){
+    main{padding:36px 0 70px}
+    .mat{grid-template-columns:auto 1fr}
+    .mat .btn{grid-column:1 / -1}
+    .nav-right .hide-sm{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="/" class="brand"><span class="brand-mark" id="brandMark">BB</span><span id="brandName">Betina Backes</span></a>
+    <div class="nav-right">
+      <a href="/" class="hide-sm">Voltar ao site</a>
+      <a href="/#contato">Fale comigo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p class="loading" id="vLoading">Carregando…</p>
+
+    <!-- ========== ENTRAR / CRIAR CONTA ========== -->
+    <section class="auth" id="vAuth" hidden>
+      <div class="auth-intro">
+        <h1>Área do cliente</h1>
+        <p>Crie sua conta gratuita para acessar materiais exclusivos sobre engenharia e segurança de alimentos.</p>
+        <ul class="perks">
+          <li>Checklists, modelos e guias para baixar</li>
+          <li>Novos materiais publicados com frequência</li>
+          <li>Seus dados ficam protegidos e não são compartilhados</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tabLogin" aria-selected="true" aria-controls="formLogin">Entrar</button>
+          <button class="tab" role="tab" id="tabSignup" aria-selected="false" aria-controls="formSignup">Criar conta</button>
+        </div>
+
+        <form id="formLogin" novalidate>
+          <div class="msg" id="loginMsg" role="alert" hidden></div>
+          <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="loginPass">Senha</label>
+            <div class="pw"><input id="loginPass" type="password" autocomplete="current-password" required><button type="button" class="toggle-pw" aria-label="Mostrar senha">Mostrar</button></div></div>
+          <div class="row-link"><button type="button" class="linkbtn" id="goRecover">Esqueci minha senha</button></div>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+
+        <form id="formSignup" novalidate hidden>
+          <div class="msg" id="signupMsg" role="alert" hidden></div>
+          <div class="field"><label for="suName">Nome</label><input id="suName" autocomplete="name" required><p class="hint" hidden>Informe seu nome.</p></div>
+          <div class="field"><label for="suEmail">E-mail</label><input id="suEmail" type="email" autocomplete="email" required><p class="hint" hidden>Informe um e-mail válido, como nome@empresa.com.</p></div>
+          <div class="field"><label for="suPass">Senha</label>
+            <div class="pw"><input id="suPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-pw" aria-label="Mostrar senha">Mostrar</button></div>
+            <p class="hint always">Mínimo de 8 caracteres.</p></div>
+          <button class="btn btn-primary" type="submit">Criar conta</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== VERIFIQUE O E-MAIL ========== -->
+    <section class="center" id="vCheckEmail" hidden>
+      <div class="card">
+        <div class="icon-mail" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2E6A4C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <h2>Confirme seu e-mail</h2>
+        <p class="sub">Enviamos um link de confirmação para <b id="sentTo"></b>. Clique nele para ativar sua conta. Se não encontrar, olhe a caixa de spam.</p>
+        <button class="btn btn-ghost" type="button" data-go="login">Voltar para entrar</button>
+      </div>
+    </section>
+
+    <!-- ========== RECUPERAR SENHA ========== -->
+    <section class="center" id="vRecover" hidden>
+      <div class="card">
+        <h2>Recuperar senha</h2>
+        <p class="sub">Informe o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.</p>
+        <form id="formRecover" novalidate>
+          <div class="msg" id="recoverMsg" role="alert" hidden></div>
+          <div class="field"><label for="recEmail">E-mail</label><input id="recEmail" type="email" autocomplete="email" required></div>
+          <button class="btn btn-primary" type="submit">Enviar link</button>
+        </form>
+        <div class="row-link" style="justify-content:flex-start;margin:16px 0 0"><button type="button" class="linkbtn" data-go="login">Voltar para entrar</button></div>
+      </div>
+    </section>
+
+    <!-- ========== NOVA SENHA (recuperação ou convite) ========== -->
+    <section class="center" id="vNewPass" hidden>
+      <div class="card">
+        <h2 id="newPassTitle">Crie uma nova senha</h2>
+        <p class="sub" id="newPassSub">Escolha uma senha com pelo menos 8 caracteres.</p>
+        <form id="formNewPass" novalidate>
+          <div class="msg" id="newPassMsg" role="alert" hidden></div>
+          <div class="field"><label for="npPass">Nova senha</label>
+            <div class="pw"><input id="npPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-pw" aria-label="Mostrar senha">Mostrar</button></div></div>
+          <button class="btn btn-primary" type="submit">Salvar senha</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== MENSAGEM SIMPLES ========== -->
+    <section class="center" id="vNotice" hidden>
+      <div class="card">
+        <h2 id="noticeTitle"></h2>
+        <p class="sub" id="noticeText"></p>
+        <button class="btn btn-ghost" type="button" data-go="login">Ir para entrar</button>
+      </div>
+    </section>
+
+    <!-- ========== ÁREA DO CLIENTE ========== -->
+    <section id="vArea" hidden>
+      <div class="area-head">
+        <div>
+          <h1 id="hello">Olá!</h1>
+          <p id="helloEmail"></p>
+        </div>
+        <div class="account">
+          <a class="btn btn-ghost" href="/admin/" id="adminLink" hidden>Painel de administração</a>
+          <button class="btn btn-ghost" type="button" id="btnChangePass">Trocar senha</button>
+          <button class="btn btn-ghost" type="button" id="btnLogout">Sair</button>
+        </div>
+      </div>
+
+      <div class="panel" id="changePassPanel" hidden>
+        <h2>Trocar senha</h2>
+        <form id="formChangePass" novalidate>
+          <div class="msg" id="changePassMsg" role="alert" hidden></div>
+          <div class="field"><label for="cpPass">Nova senha</label>
+            <div class="pw"><input id="cpPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-pw" aria-label="Mostrar senha">Mostrar</button></div>
+            <p class="hint always">Mínimo de 8 caracteres.</p></div>
+          <div class="btns"><button class="btn btn-primary" type="submit">Salvar senha</button><button class="btn btn-ghost" type="button" id="cancelChangePass">Cancelar</button></div>
+        </form>
+      </div>
+
+      <div class="msg" id="areaMsg" role="alert" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <input class="search" id="search" type="search" placeholder="Buscar material" aria-label="Buscar material">
+        <div class="chips" id="chips" aria-label="Filtrar por categoria"></div>
+      </div>
+      <ul class="materials" id="materials"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+
+  </div>
+</main>
+
+<footer><div class="wrap" id="footer">© Betina Backes</div></footer>
+
+<script>
+/* =========================================================
+   Cadastro e login usando o Netlify Identity (API GoTrue).
+   Os materiais vêm da função /.netlify/functions/materiais,
+   que só responde para quem está logado.
+   ========================================================= */
+const API = '/.netlify/identity';
+const MATERIAIS = '/.netlify/functions/materiais';
+const KEY = 'bb_sessao';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+/* ---------- Visual: nome e cores do site ---------- */
+fetch('content/site.json').then(r => r.json()).then(d => {
+  const n = `${d.hero.nome} ${d.hero.sobrenome}`.trim();
+  $('brandName').textContent = n;
+  $('brandMark').textContent = (d.hero.nome[0] || '') + (d.hero.sobrenome[0] || '');
+  $('footer').textContent = `© ${new Date().getFullYear()} ${n}`;
+  if (d.cores?.principal) document.documentElement.style.setProperty('--basil', d.cores.principal);
+  if (d.cores?.destaque) document.documentElement.style.setProperty('--saffron', d.cores.destaque);
+}).catch(() => {});
+
+/* ---------- Telas ---------- */
+const views = ['vLoading', 'vAuth', 'vCheckEmail', 'vRecover', 'vNewPass', 'vNotice', 'vArea'];
+function show(id) {
+  views.forEach(v => $(v).hidden = v !== id);
+  window.scrollTo(0, 0);
+  const first = $(id).querySelector('input:not([type=hidden]), h1, h2');
+  if (first && first.tagName === 'INPUT') first.focus();
+}
+function showAuth(tab = 'login') {
+  const login = tab === 'login';
+  $('tabLogin').setAttribute('aria-selected', login);
+  $('tabSignup').setAttribute('aria-selected', !login);
+  $('formLogin').hidden = !login;
+  $('formSignup').hidden = login;
+  show('vAuth');
+  (login ? $('loginEmail') : $('suName')).focus();
+}
+function notice(title, text) { $('noticeTitle').textContent = title; $('noticeText').textContent = text; show('vNotice'); }
+function msg(id, text, type = 'error') { const el = $(id); el.textContent = text; el.className = 'msg ' + type; el.hidden = !text; }
+function busy(form, on) { const b = form.querySelector('button[type=submit]'); b.disabled = on; b.dataset.label ??= b.textContent; b.textContent = on ? 'Aguarde…' : b.dataset.label; }
+
+$('tabLogin').onclick = () => showAuth('login');
+$('tabSignup').onclick = () => showAuth('signup');
+$('goRecover').onclick = () => { $('recEmail').value = $('loginEmail').value; msg('recoverMsg', ''); show('vRecover'); };
+document.querySelectorAll('[data-go="login"]').forEach(b => b.onclick = () => showAuth('login'));
+document.querySelectorAll('.toggle-pw').forEach(b => b.onclick = () => {
+  const i = b.previousElementSibling, vis = i.type === 'password';
+  i.type = vis ? 'text' : 'password';
+  b.textContent = vis ? 'Ocultar' : 'Mostrar';
+  b.setAttribute('aria-label', vis ? 'Ocultar senha' : 'Mostrar senha');
+});
+
+/* ---------- Comunicação com o Netlify Identity ---------- */
+async function api(path, {method = 'GET', body, token, form} = {}) {
+  const headers = {};
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (form) headers['Content-Type'] = 'application/x-www-form-urlencoded';
+  else if (body) headers['Content-Type'] = 'application/json';
+  let res;
+  try {
+    res = await fetch(API + path, {method, headers, body: form ? new URLSearchParams(body) : body ? JSON.stringify(body) : undefined});
+  } catch {
+    throw new Error('Sem conexão com o servidor. Verifique sua internet e tente de novo.');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(traduzErro(res.status, data));
+  return data;
+}
+function traduzErro(status, d) {
+  const t = String(d.error_description || d.msg || d.error || '').toLowerCase();
+  if (status === 404 && !t) return 'O sistema de login ainda não foi ativado neste site (Netlify Identity).';
+  if (t.includes('not confirmed')) return 'Seu e-mail ainda não foi confirmado. Abra o link que enviamos para você.';
+  if (t.includes('invalid') && (t.includes('password') || t.includes('grant'))) return 'E-mail ou senha incorretos.';
+  if (t.includes('no user found')) return 'E-mail ou senha incorretos.';
+  if (t.includes('already') && t.includes('registered')) return 'Já existe uma conta com este e-mail. Tente entrar ou recuperar a senha.';
+  if (t.includes('signups not allowed') || t.includes('signup is disabled')) return 'Novos cadastros estão desativados no momento.';
+  if (t.includes('rate limit') || status === 429) return 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.';
+  if (t.includes('password') && (t.includes('short') || t.includes('length'))) return 'A senha é muito curta. Use pelo menos 8 caracteres.';
+  if (t.includes('expired') || (t.includes('token') && status === 404) || t.includes('not found')) return 'Este link expirou ou já foi usado. Peça um novo.';
+  return 'Não foi possível concluir agora. Tente novamente em instantes.';
+}
+
+/* ---------- Sessão (guardada neste navegador) ---------- */
+function saveSession(t) {
+  const s = {access_token: t.access_token, refresh_token: t.refresh_token, expires_at: Date.now() + (t.expires_in || 3600) * 1000};
+  localStorage.setItem(KEY, JSON.stringify(s));
+  return s;
+}
+function getSession() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+function clearSession() { localStorage.removeItem(KEY); }
+async function validToken() {
+  let s = getSession();
+  if (!s) return null;
+  if (Date.now() > s.expires_at - 60000) {
+    try { s = saveSession(await api('/token', {method: 'POST', form: true, body: {grant_type: 'refresh_token', refresh_token: s.refresh_token}})); }
+    catch { clearSession(); return null; }
+  }
+  return s.access_token;
+}
+
+/* ---------- Entrar ---------- */
+$('formLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('loginEmail').value.trim(), pass = $('loginPass').value;
+  if (!emailOk(email) || !pass) return msg('loginMsg', 'Preencha seu e-mail e sua senha.');
+  msg('loginMsg', ''); busy(e.target, true);
+  try {
+    saveSession(await api('/token', {method: 'POST', form: true, body: {grant_type: 'password', username: email, password: pass}}));
+    e.target.reset();
+    await openArea();
+  } catch (err) { msg('loginMsg', err.message); }
+  busy(e.target, false);
+});
+
+/* ---------- Criar conta ---------- */
+$('formSignup').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = {name: $('suName'), email: $('suEmail'), pass: $('suPass')};
+  const bad = {name: !f.name.value.trim(), email: !emailOk(f.email.value.trim()), pass: f.pass.value.length < 8};
+  Object.keys(f).forEach(k => {
+    const field = f[k].closest('.field'); field.classList.toggle('invalid', bad[k]);
+    const h = field.querySelector('.hint:not(.always)'); if (h) h.hidden = !bad[k];
+  });
+  const firstBad = Object.keys(bad).find(k => bad[k]);
+  if (firstBad) return f[firstBad].focus();
+  msg('signupMsg', ''); busy(e.target, true);
+  const email = f.email.value.trim();
+  try {
+    const user = await api('/signup', {method: 'POST', body: {email, password: f.pass.value, data: {full_name: f.name.value.trim()}}});
+    if (user.confirmed_at) {   // confirmação automática ligada no Netlify
+      saveSession(await api('/token', {method: 'POST', form: true, body: {grant_type: 'password', username: email, password: f.pass.value}}));
+      e.target.reset(); await openArea();
+    } else {
+      e.target.reset(); $('sentTo').textContent = email; show('vCheckEmail');
+    }
+  } catch (err) { msg('signupMsg', err.message); }
+  busy(e.target, false);
+});
+['suName', 'suEmail', 'suPass'].forEach(id => $(id).addEventListener('input', () => {
+  const field = $(id).closest('.field'); field.classList.remove('invalid');
+  const h = field.querySelector('.hint:not(.always)'); if (h) h.hidden = true;
+}));
+
+/* ---------- Recuperar senha ---------- */
+$('formRecover').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('recEmail').value.trim();
+  if (!emailOk(email)) return msg('recoverMsg', 'Informe um e-mail válido.');
+  busy(e.target, true);
+  try {
+    await api('/recover', {method: 'POST', body: {email}});
+    msg('recoverMsg', 'Se existir uma conta com este e-mail, você vai receber um link em alguns minutos.', 'ok');
+  } catch (err) {
+    // Por segurança, não revelamos se o e-mail existe
+    if (/conexão|ativado|tentativas/.test(err.message)) msg('recoverMsg', err.message);
+    else msg('recoverMsg', 'Se existir uma conta com este e-mail, você vai receber um link em alguns minutos.', 'ok');
+  }
+  busy(e.target, false);
+});
+
+/* ---------- Links que chegam por e-mail (#..._token=) ---------- */
+let pendingToken = null, pendingType = null;
+async function handleHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, '', location.pathname);
+  if (h.get('confirmation_token')) {
+    try {
+      saveSession(await api('/verify', {method: 'POST', body: {token: h.get('confirmation_token'), type: 'signup'}}));
+      await openArea('Conta confirmada! Bem-vindo(a).');
+    } catch (err) { notice('Não foi possível confirmar', err.message); }
+    return true;
+  }
+  if (h.get('recovery_token')) {
+    try {
+      saveSession(await api('/verify', {method: 'POST', body: {token: h.get('recovery_token'), type: 'recovery'}}));
+      pendingType = 'recovery';
+      $('newPassTitle').textContent = 'Crie uma nova senha';
+      show('vNewPass');
+    } catch (err) { notice('Link inválido', err.message); }
+    return true;
+  }
+  if (h.get('invite_token')) {
+    pendingToken = h.get('invite_token'); pendingType = 'invite';
+    $('newPassTitle').textContent = 'Você foi convidado(a)';
+    $('newPassSub').textContent = 'Crie uma senha com pelo menos 8 caracteres para ativar seu acesso.';
+    show('vNewPass');
+    return true;
+  }
+  if (h.get('error_description')) { notice('Link inválido', 'Este link expirou ou já foi usado. Peça um novo.'); return true; }
+  return false;
+}
+
+$('formNewPass').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pass = $('npPass').value;
+  if (pass.length < 8) return msg('newPassMsg', 'A senha precisa ter pelo menos 8 caracteres.');
+  busy(e.target, true);
+  try {
+    if (pendingType === 'invite') {
+      saveSession(await api('/verify', {method: 'POST', body: {token: pendingToken, type: 'signup', password: pass}}));
+    } else {
+      await api('/user', {method: 'PUT', token: await validToken(), body: {password: pass}});
+    }
+    e.target.reset();
+    await openArea('Senha salva com sucesso.');
+  } catch (err) { msg('newPassMsg', err.message); }
+  busy(e.target, false);
+});
+
+/* ---------- Área do cliente ---------- */
+let allMaterials = [], activeCat = 'Todos';
+async function openArea(welcome) {
+  const token = await validToken();
+  if (!token) return showAuth('login');
+  let user;
+  try { user = await api('/user', {token}); }
+  catch { clearSession(); return showAuth('login'); }
+
+  const nome = user.user_metadata?.full_name || '';
+  $('hello').textContent = nome ? `Olá, ${nome.split(' ')[0]}!` : 'Olá!';
+  $('helloEmail').textContent = user.email;
+  $('adminLink').hidden = !(user.app_metadata?.roles || []).includes('admin');
+  $('changePassPanel').hidden = true;
+  show('vArea');
+  if (welcome) msg('areaMsg', welcome, 'ok'); else msg('areaMsg', '');
+  loadMaterials(token);
+}
+
+async function loadMaterials(token) {
+  $('materials').innerHTML = '<li class="empty">Carregando materiais…</li>';
+  $('empty').hidden = true;
+  try {
+    const res = await fetch(MATERIAIS, {headers: {Authorization: 'Bearer ' + token}});
+    if (res.status === 401) { clearSession(); return showAuth('login'); }
+    if (!res.ok) throw 0;
+    allMaterials = (await res.json()).materiais || [];
+  } catch {
+    $('materials').innerHTML = '';
+    $('empty').textContent = 'Não foi possível carregar os materiais agora. Recarregue a página em instantes.';
+    $('empty').hidden = false;
+    return;
+  }
+  const cats = [...new Set(allMaterials.map(m => m.categoria).filter(Boolean))];
+  $('chips').innerHTML = ['Todos', ...cats].map(c => `<button class="chip" type="button" aria-pressed="${c === 'Todos'}">${esc(c)}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    activeCat = b.textContent;
+    $('chips').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderMaterials();
+  });
+  $('tools').hidden = allMaterials.length < 2;
+  $('chips').hidden = cats.length < 2;
+  activeCat = 'Todos';
+  renderMaterials();
+}
+
+function renderMaterials() {
+  const q = $('search').value.trim().toLowerCase();
+  const list = allMaterials.filter(m =>
+    (activeCat === 'Todos' || m.categoria === activeCat) &&
+    (!q || `${m.titulo} ${m.descricao} ${m.categoria}`.toLowerCase().includes(q)));
+  $('materials').innerHTML = list.map((m, i) => {
+    const ext = m.arquivo ? m.arquivo.split('.').pop().toUpperCase().slice(0, 4) : '';
+    const icon = m.arquivo
+      ? `<div class="filetype" aria-hidden="true">${esc(ext)}</div>`
+      : `<div class="filetype link" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A4C" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>`;
+    const meta = [m.categoria, m.data && new Date(m.data + 'T12:00').toLocaleDateString('pt-BR')].filter(Boolean).join(' · ');
+    const action = m.arquivo
+      ? `<button class="btn btn-ghost" type="button" data-file="${esc(m.arquivo)}">Baixar</button>`
+      : m.link ? `<a class="btn btn-ghost" href="${esc(m.link)}" target="_blank" rel="noopener">Abrir</a>` : '';
+    return `<li class="mat">${icon}<div><h3>${esc(m.titulo)}</h3>${m.descricao ? `<p>${esc(m.descricao)}</p>` : ''}${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>${action}</li>`;
+  }).join('');
+  $('empty').hidden = list.length > 0;
+  $('empty').textContent = allMaterials.length ? 'Nenhum material encontrado com esse filtro.' : 'Ainda não há materiais publicados. Volte em breve!';
+  $('materials').querySelectorAll('[data-file]').forEach(b => b.onclick = () => download(b));
+}
+$('search').addEventListener('input', renderMaterials);
+
+async function download(btn) {
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Baixando…';
+  try {
+    const token = await validToken();
+    if (!token) return showAuth('login');
+    const res = await fetch(`${MATERIAIS}?arquivo=${encodeURIComponent(btn.dataset.file)}`, {headers: {Authorization: 'Bearer ' + token}});
+    if (res.status === 401) { clearSession(); return showAuth('login'); }
+    if (!res.ok) throw 0;
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), {href: url, download: btn.dataset.file});
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    msg('areaMsg', '');
+  } catch {
+    msg('areaMsg', 'Não foi possível baixar este arquivo agora. Tente novamente em instantes.');
+  }
+  btn.disabled = false; btn.textContent = original;
+}
+
+/* Trocar senha e sair */
+$('btnChangePass').onclick = () => { $('changePassPanel').hidden = false; msg('changePassMsg', ''); $('cpPass').focus(); };
+$('cancelChangePass').onclick = () => { $('changePassPanel').hidden = true; $('formChangePass').reset(); };
+$('formChangePass').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pass = $('cpPass').value;
+  if (pass.length < 8) return msg('changePassMsg', 'A senha precisa ter pelo menos 8 caracteres.');
+  busy(e.target, true);
+  try {
+    await api('/user', {method: 'PUT', token: await validToken(), body: {password: pass}});
+    e.target.reset(); $('changePassPanel').hidden = true;
+    msg('areaMsg', 'Senha alterada.', 'ok');
+  } catch (err) { msg('changePassMsg', err.message); }
+  busy(e.target, false);
+});
+$('btnLogout').onclick = async () => {
+  const s = getSession();
+  clearSession();
+  if (s) api('/logout', {method: 'POST', token: s.access_token}).catch(() => {});
+  showAuth('login');
+  msg('loginMsg', 'Você saiu da sua conta.', 'ok');
+};
+
+/* Se um link de e-mail for aberto com esta página já aberta */
+window.addEventListener('hashchange', () => {
+  if (/_token=|error_description/.test(location.hash)) handleHash();
+});
+
+/* ---------- Início ---------- */
+(async () => {
+  if (location.hash.includes('_token=') || location.hash.includes('error_description')) {
+    if (await handleHash()) return;
+  }
+  if (getSession()) return openArea();
+  showAuth(new URLSearchParams(location.search).get('criar') !== null ? 'signup' : 'login');
+})();
+</script>
+</body>
+</html>

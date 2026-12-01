@@ -1,0 +1,13 @@
+{
+  "lista": [
+    {
+      "titulo": "Checklist de Boas Práticas (exemplo)",
+      "descricao": "Material de exemplo para testar a área do cliente. Substitua ou apague pelo painel.",
+      "categoria": "Checklists",
+      "data": "2026-12-01",
+      "arquivo": "/privado/arquivos/exemplo-checklist-boas-praticas.pdf",
+      "link": "",
+      "publicado": true
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+# Configuração do painel de administração (Decap CMS)
+# O painel fica em: https://SEU-SITE.netlify.app/admin
+
+backend:
+  name: git-gateway
+  branch: main
+
+locale: pt
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: site
+    label: Site
+    files:
+      - name: conteudo
+        label: Conteúdo do site
+        file: content/site.json
+        format: json
+        fields:
+
+          - label: Cores do site
+            name: cores
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Cor principal, name: principal, widget: color }
+              - { label: Cor de destaque, name: destaque, widget: color }
+
+          - label: Topo da página
+            name: hero
+            widget: object
+            fields:
+              - { label: Local de atendimento, name: local, widget: string, required: false }
+              - { label: Nome, name: nome, widget: string }
+              - { label: Sobrenome, name: sobrenome, widget: string }
+              - { label: Frase de apresentação, name: texto, widget: text }
+              - { label: Texto do botão principal, name: botao_principal, widget: string }
+              - { label: Texto do botão secundário, name: botao_secundario, widget: string }
+
+          - label: Rótulo de competências
+            name: rotulo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Porção, name: porcao, widget: string }
+              - { label: Rendimento, name: rendimento, widget: string }
+              - label: Competências
+                name: competencias
+                widget: list
+                summary: "{{fields.nome}} ({{fields.valor}}%)"
+                fields:
+                  - { label: Nome, name: nome, widget: string }
+                  - { label: Porcentagem, name: valor, widget: number, value_type: int, min: 0, max: 100 }
+              - { label: Ingredientes, name: ingredientes, widget: text, required: false }
+              - { label: Contém, name: contem, widget: string, required: false }
+              - { label: Não contém, name: nao_contem, widget: string, required: false }
+
+          - label: Sobre
+            name: sobre
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Foto, name: foto, widget: image, required: false, hint: "De preferência uma foto vertical." }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+              - label: Parágrafos
+                name: paragrafos
+                widget: list
+                summary: "{{fields.texto}}"
+                fields:
+                  - { label: Texto, name: texto, widget: text }
+              - label: Números
+                name: numeros
+                widget: list
+                required: false
+                hint: "Deixe vazio para esconder os números."
+                summary: "+{{fields.valor}} {{fields.texto}}"
+                fields:
+                  - { label: Número, name: valor, widget: number, value_type: int, min: 0 }
+                  - { label: Descrição, name: texto, widget: string }
+
+          - label: Etapas de atuação
+            name: etapas
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+              - label: Etapas
+                name: lista
+                widget: list
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { label: Nome da etapa, name: titulo, widget: string }
+                  - { label: Descrição, name: descricao, widget: text }
+                  - { label: O que faço nesta etapa, name: itens, widget: list, field: { label: Item, name: item, widget: string } }
+
+          - label: Serviços
+            name: servicos
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+              - { label: Texto do botão, name: botao, widget: string }
+              - label: Serviços
+                name: lista
+                widget: list
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { label: Nome do serviço, name: titulo, widget: string }
+                  - { label: Descrição, name: descricao, widget: text }
+                  - { label: Etiquetas, name: tags, widget: list, required: false, hint: "Separe por vírgula." }
+
+          - label: Simulador de pasteurização
+            name: simulador
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Mostrar o simulador no site, name: mostrar, widget: boolean, default: true }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+
+          - label: Trajetória
+            name: trajetoria
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+              - label: Itens (o primeiro fica no topo)
+                name: lista
+                widget: list
+                summary: "{{fields.periodo}} – {{fields.cargo}}"
+                fields:
+                  - { label: Período, name: periodo, widget: string, hint: "Ex.: 2021–hoje" }
+                  - { label: Cargo ou curso, name: cargo, widget: string }
+                  - { label: Empresa ou instituição, name: local, widget: string }
+                  - { label: Descrição, name: descricao, widget: text }
+
+          - label: Contato
+            name: contato
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Frase de destaque, name: destaque, widget: text }
+              - { label: E-mail, name: email, widget: string, hint: "As mensagens do formulário vão para este e-mail." }
+              - { label: WhatsApp (só números, com 55 e DDD), name: whatsapp, widget: string, required: false, hint: "Ex.: 5551999998888" }
+              - { label: WhatsApp (como aparece no site), name: whatsapp_exibicao, widget: string, required: false, hint: "Ex.: (51) 99999-8888" }
+              - { label: Link do LinkedIn, name: linkedin, widget: string, required: false, hint: "Ex.: https://www.linkedin.com/in/seu-perfil" }
+              - { label: Usuário do Instagram, name: instagram, widget: string, required: false, hint: "Ex.: betinabackes (sem @)" }
+
+          - label: Google (título e descrição da aba)
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título da aba, name: titulo, widget: string }
+              - { label: Descrição para o Google, name: descricao, widget: text }
+
+  - name: area-cliente
+    label: Área do cliente
+    files:
+      - name: materiais
+        label: Materiais exclusivos
+        file: privado/materiais.json
+        format: json
+        fields:
+          - label: Materiais
+            name: lista
+            widget: list
+            summary: "{{fields.titulo}}"
+            hint: "Só clientes com login conseguem ver e baixar estes materiais."
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Descrição, name: descricao, widget: text, required: false }
+              - { label: Categoria, name: categoria, widget: string, required: false, hint: "Ex.: Checklists, Modelos, Guias" }
+              - { label: Data, name: data, widget: datetime, required: false, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD" }
+              - label: Arquivo
+                name: arquivo
+                widget: file
+                required: false
+                media_folder: /privado/arquivos
+                public_folder: /privado/arquivos
+                choose_url: false
+                hint: "PDF, Word, Excel etc. até 4 MB. Para arquivos maiores, use o campo Link."
+              - { label: Link externo (opcional), name: link, widget: string, required: false, hint: "Use para arquivos grandes (ex.: link do Google Drive). Só é usado se não houver arquivo." }
+              - { label: Publicado, name: publicado, widget: boolean, default: true, hint: "Desmarque para esconder sem apagar." }
