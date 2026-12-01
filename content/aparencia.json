@@ -1,13 +1,13 @@
 {
   "cores": {
-    "principal": "#7B1E2E",
-    "destaque": "#D4A24C",
-    "fundo": "#FBF8F8",
+    "principal": "#060404",
+    "destaque": "#b04cd4",
+    "fundo": "#f90707",
     "texto": "#231416"
   },
-  "fonte_titulos": "Manrope",
-  "fonte_texto": "Manrope",
-  "cantos": "Arredondados",
+  "fonte_titulos": "Inter",
+  "fonte_texto": "Inter",
+  "cantos": "Suaves",
   "secoes": {
     "sobre": true,
     "etapas": true,
