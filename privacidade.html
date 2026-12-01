@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<script src="tema.js"></script>
 <style>
-  :root{--bg:#FBF8F8;--surface:#fff;--ink:#231416;--muted:#6F5E60;--line:#EADFE0;--primary:#7B1E2E;--tint:#F4ECED}
+  :root{--bg:#FBF8F8;--surface:#fff;--ink:#231416;--muted:color-mix(in srgb,var(--ink) 66%,var(--bg));--primary:#7B1E2E;--line:color-mix(in srgb,var(--primary) 8%,#E6E2E2);--tint:color-mix(in srgb,var(--primary) 7%,#fff);--font:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--font-head:var(--font)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  h1,h2,.brand{font-family:var(--font-head)}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
   a{color:var(--primary)}
   :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
   .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
@@ -125,7 +127,6 @@
     document.querySelectorAll('.nome').forEach(el => el.textContent = nome);
     document.getElementById('mark').textContent = (d.hero.nome[0] || '') + (d.hero.sobrenome[0] || '');
     document.querySelectorAll('a.email').forEach(a => { a.textContent = d.contato.email; a.href = 'mailto:' + d.contato.email; });
-    if (d.cores?.principal) document.documentElement.style.setProperty('--primary', d.cores.principal);
   }).catch(() => {});
 </script>
 </body>

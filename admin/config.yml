@@ -6,6 +6,9 @@ backend:
   branch: main
 
 locale: pt
+site_url: https://betinabackes.netlify.app
+display_url: https://betinabackes.netlify.app
+logo_url: /favicon.svg
 
 media_folder: images/uploads
 public_folder: /images/uploads
@@ -14,19 +17,40 @@ collections:
   - name: site
     label: Site
     files:
+      - name: aparencia
+        label: Aparência (cores, fontes e seções)
+        file: content/aparencia.json
+        format: json
+        fields:
+          - label: Cores
+            name: cores
+            widget: object
+            fields:
+              - { label: Cor principal, name: principal, widget: color, hint: "Botões, títulos em destaque, seção escura e detalhes. Hoje: bordô." }
+              - { label: Cor de destaque, name: destaque, widget: color, hint: "Detalhes em dourado (selo da UFRGS, etapa selecionada)." }
+              - { label: Cor de fundo, name: fundo, widget: color, hint: "Fundo das páginas. Use uma cor bem clara." }
+              - { label: Cor do texto, name: texto, widget: color, hint: "Use uma cor bem escura para o texto ficar legível." }
+          - { label: Fonte dos títulos, name: fonte_titulos, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"] }
+          - { label: Fonte do texto, name: fonte_texto, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"], hint: "Para o texto corrido, as fontes sem serifa são mais fáceis de ler." }
+          - { label: Cantos, name: cantos, widget: select, options: ["Arredondados", "Suaves", "Retos"], hint: "Formato dos cantos de botões, cartões e campos." }
+          - label: Seções que aparecem no site
+            name: secoes
+            widget: object
+            fields:
+              - { label: Sobre, name: sobre, widget: boolean, default: true }
+              - { label: Do campo à prateleira (etapas), name: etapas, widget: boolean, default: true }
+              - { label: Serviços, name: servicos, widget: boolean, default: true }
+              - { label: Como funciona, name: como_funciona, widget: boolean, default: true }
+              - { label: Simulador de pasteurização, name: simulador, widget: boolean, default: true }
+              - { label: Trajetória, name: trajetoria, widget: boolean, default: true }
+              - { label: Perguntas frequentes, name: faq, widget: boolean, default: true }
+          - { label: Mostrar o chat do WhatsApp, name: chat_whatsapp, widget: boolean, default: true }
+
       - name: conteudo
         label: Conteúdo do site
         file: content/site.json
         format: json
         fields:
-
-          - label: Cores do site
-            name: cores
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Cor principal, name: principal, widget: color }
-              - { label: Cor de destaque, name: destaque, widget: color }
 
           - label: Topo da página
             name: hero
@@ -41,24 +65,19 @@ collections:
               - { label: Texto do botão principal, name: botao_principal, widget: string }
               - { label: Texto do botão secundário, name: botao_secundario, widget: string }
 
-          - label: Rótulo de competências
-            name: rotulo
+          - label: Cartão do topo
+            name: cartao
             widget: object
             collapsed: true
             fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Porção, name: porcao, widget: string }
-              - { label: Texto ao lado da porção, name: rendimento, widget: string }
-              - label: Informações
-                name: itens
-                widget: list
-                summary: "{{fields.nome}}: {{fields.valor}}"
-                fields:
-                  - { label: Informação, name: nome, widget: string, hint: "Ex.: Formação" }
-                  - { label: Detalhe, name: valor, widget: string, hint: "Ex.: Engenharia de Alimentos, UFRGS" }
-              - { label: Ingredientes, name: ingredientes, widget: text, required: false }
-              - { label: Contém, name: contem, widget: string, required: false }
-              - { label: Não contém, name: nao_contem, widget: string, required: false }
+              - { label: Cargo, name: cargo, widget: string, hint: "Aparece abaixo do nome" }
+              - { label: Especialidades, name: especialidades, widget: list, hint: "Separe por vírgula" }
+              - { label: Atendimento, name: atendimento, widget: string, hint: "Ex.: Porto Alegre e online" }
+              - { label: Formato, name: formato, widget: string, hint: "Ex.: Presencial ou por videochamada" }
+              - { label: Selo de formação (título), name: formacao, widget: string, hint: "Ex.: Formada pela UFRGS" }
+              - { label: Selo de formação (detalhe), name: formacao_detalhe, widget: string }
+              - { label: Cartão bordô (etiqueta), name: atual_titulo, widget: string, hint: "Ex.: Hoje" }
+              - { label: Cartão bordô (texto), name: atual_texto, widget: text }
 
           - label: Sobre
             name: sobre
@@ -154,7 +173,6 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { label: Mostrar o simulador no site, name: mostrar, widget: boolean, default: true }
               - { label: Título, name: titulo, widget: string }
               - { label: Frase de destaque, name: destaque, widget: text }
 
@@ -185,6 +203,7 @@ collections:
               - { label: E-mail, name: email, widget: string, hint: "As mensagens do formulário vão para este e-mail." }
               - { label: WhatsApp (só números, com 55 e DDD), name: whatsapp, widget: string, required: false, hint: "Ex.: 5551999998888" }
               - { label: WhatsApp (como aparece no site), name: whatsapp_exibicao, widget: string, required: false, hint: "Ex.: (51) 99999-8888" }
+              - { label: Saudação do chat do WhatsApp, name: whatsapp_saudacao, widget: text, required: false, hint: "Primeira mensagem que aparece quando o cliente abre o chat no site." }
               - { label: Mensagem inicial do WhatsApp, name: whatsapp_mensagem, widget: string, required: false, hint: "Texto que já aparece escrito quando o cliente clica no botão do WhatsApp." }
               - { label: Link do LinkedIn, name: linkedin, widget: string, required: false, hint: "Ex.: https://www.linkedin.com/in/seu-perfil" }
               - { label: Usuário do Instagram, name: instagram, widget: string, required: false, hint: "Ex.: betinabackes (sem @)" }

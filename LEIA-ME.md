@@ -21,6 +21,8 @@ Depois de pronto:
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícone do site na aba do navegador e no celular |
 | `og.jpg` | Imagem que aparece quando o link é compartilhado no WhatsApp |
 | `content/site.json` | Todos os textos do site (editados pelo painel) |
+| `content/aparencia.json` | Cores, fontes, cantos e seções visíveis (editados pelo painel) |
+| `tema.js` | Aplica a aparência em todas as páginas |
 | `privado/materiais.json` | Lista de materiais exclusivos (editada pelo painel) |
 | `privado/arquivos/` | Arquivos exclusivos. **Ninguém acessa direto**, só pela área do cliente |
 | `netlify/functions/materiais.js` | Código no servidor que confere o login antes de entregar os materiais |
@@ -62,15 +64,13 @@ No Netlify, dentro do projeto, vá em **Project configuration → Identity**:
 
 ## Passo 4: ⚠️ Proteger o painel (obrigatório)
 
-Como qualquer pessoa pode se cadastrar, é preciso garantir que **só a Betina** entre no painel `/admin`:
+Como qualquer pessoa pode criar conta de cliente, é preciso garantir que **só quem tem o papel `admin`** consiga editar o site:
 
-1. Em **Identity → Services → Git Gateway → Edit settings**, preencha o campo **Roles** com `admin` e salve
-2. Vá na aba **Identity** do projeto e clique em **Invite users**. Coloque o e-mail da Betina
-3. Depois que ela aceitar o convite (Passo 6), clique no nome dela na lista de usuários → **Edit settings** → em **Roles**, escreva `admin` → **Save**
+1. No Netlify, abra o projeto, use **Find a setting** e procure **Git Gateway**
+2. Ative o Git Gateway (**Enable**), se ainda não estiver ativo
+3. Em **Edit settings** do Git Gateway, preencha o campo **Roles** com `admin` e salve
 
-Sem o passo 1, um cliente cadastrado conseguiria editar o site.
-
-**Teste:** crie uma conta de cliente com outro e-mail e tente entrar em `/admin`. Ela **não** deve conseguir salvar nada.
+Sem o item 3, qualquer cliente cadastrado conseguiria editar o site.
 
 ## Passo 5: E-mails em português
 
@@ -82,12 +82,16 @@ Em **Identity → Emails**, edite cada modelo e preencha o **Path to template**:
 | Confirmation | Confirme seu e-mail | `/emails/confirmacao.html` |
 | Recovery | Crie uma nova senha | `/emails/recuperacao.html` |
 
-## Passo 6: A Betina aceita o convite
+## Passo 6: Dar acesso de administradora para a Betina
 
-1. Ela recebe o e-mail de convite e clica em **Aceitar convite**
-2. Cria a senha na tela que abre
-3. Você coloca o papel `admin` nela (Passo 4, item 3)
-4. Ela acessa `/admin`, faz login com o mesmo e-mail e senha, e pronto
+1. A Betina cria uma conta normal pela **Área do cliente** do site, com o e-mail dela, e confirma pelo e-mail que recebe
+2. No Netlify, abra **Users and sign-in** (ou **Identity**) e depois a lista de **usuários**
+3. Clique no e-mail da Betina, depois em **Edit settings**, escreva `admin` em **Roles** e salve
+4. Pronto: ela entra em `https://betinabackes.netlify.app/admin`, clica em **Login with Netlify Identity** e usa o mesmo e-mail e senha
+
+Quando ela entrar na Área do cliente, também aparece o botão **Painel de administração** no menu.
+
+**Teste de segurança:** entre em `/admin` com uma conta que **não** tem o papel `admin`. Ela deve conseguir fazer login, mas **não** deve conseguir abrir nem salvar o conteúdo.
 
 ## Passo 7: Receber as mensagens do formulário
 
@@ -145,9 +149,24 @@ No Netlify, na aba **Identity** do projeto, aparecem todos os usuários. Lá dá
 
 ## Como editar o site (para a Betina)
 
-1. Acesse `/admin` e faça login
-2. Clique em **Site** e depois em **Conteúdo do site**
-3. Edite as seções (Topo, Sobre, Serviços, Trajetória, Contato...) e clique em **Publicar**
+Acesse `https://betinabackes.netlify.app/admin` e entre com seu e-mail e senha. Em **Site** há duas partes:
+
+**Aparência (cores, fontes e seções)**
+- **Cores:** principal (hoje bordô), destaque (dourado), fundo e texto. Os tons mais claros e mais escuros se ajustam sozinhos
+- **Fontes:** uma para os títulos e outra para o texto, entre 11 opções
+- **Cantos:** arredondados, suaves ou retos
+- **Seções:** ligar ou desligar Sobre, Etapas, Serviços, Como funciona, Simulador, Trajetória e Perguntas frequentes (o menu se ajusta sozinho)
+- **Chat do WhatsApp:** mostrar ou esconder
+
+**Conteúdo do site**
+Todos os textos: topo, cartão, sobre (com a foto), etapas, serviços, como funciona, simulador, trajetória, perguntas frequentes, contato e Google.
+
+**Área do cliente → Materiais exclusivos**
+Publicar e esconder materiais para os clientes.
+
+Depois de editar, clique em **Publicar** e em **Publicar agora**. O site atualiza em cerca de 1 minuto. No topo do painel há um link para **ver o site**.
+
+**Dica:** cada publicação gasta créditos do Netlify. Faça várias alterações e publique tudo de uma vez.
 
 ## Ainda falta preencher (pelo painel)
 

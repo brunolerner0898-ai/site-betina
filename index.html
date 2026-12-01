@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<script src="tema.js"></script>
 <style>
 /* =========================================================
    TOKENS
@@ -29,12 +30,12 @@
 :root{
   --bg:#FBF8F8;          /* fundo */
   --surface:#FFFFFF;     /* cartões */
-  --tint:#F4ECED;        /* fundo suave bordô */
+  --tint:color-mix(in srgb,var(--primary) 7%,#fff);   /* fundo suave da cor principal */
   --ink:#231416;         /* texto */
-  --muted:#6F5E60;       /* texto secundário */
-  --line:#EADFE0;        /* linhas */
+  --muted:color-mix(in srgb,var(--ink) 66%,var(--bg));       /* texto secundário */
+  --line:color-mix(in srgb,var(--primary) 8%,#E6E2E2);   /* linhas */
   --primary:#7B1E2E;     /* bordô */
-  --primary-deep:#4E1420;
+  --primary-deep:color-mix(in srgb,var(--primary) 62%,#000);
   --accent:#D4A24C;      /* dourado */
   --ok:#2F5D3A;
 
@@ -45,6 +46,8 @@
   --wrap:1200px;
   --ease:cubic-bezier(.2,.7,.2,1);
   --font:"Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-head:var(--font);
+  --r-btn:999px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -58,6 +61,7 @@ button{font:inherit;color:inherit}
 .skip{position:absolute;left:-999px;top:12px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:200}
 .skip:focus{left:12px}
 
+h1,h2,h3,.brand,.pf-name,.big strong,.facts strong,.mobile-menu nav a,.portrait span{font-family:var(--font-head)}
 h1,h2,h3{letter-spacing:-.03em;line-height:1.05;font-weight:750}
 h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:16px}
 h3{font-size:1.25rem;letter-spacing:-.015em;line-height:1.25;font-weight:700}
@@ -66,9 +70,9 @@ section{padding:128px 0}
 .section-head{max-width:720px;margin-bottom:56px}
 
 /* Botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;font-weight:650;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s var(--ease),border-color .25s,color .25s,box-shadow .25s,transform .25s var(--ease);white-space:nowrap}
-.btn-primary{background:var(--primary);color:#fff;box-shadow:0 1px 2px rgba(78,20,32,.3),inset 0 1px 0 rgba(255,255,255,.12)}
-.btn-primary:hover{background:var(--primary-deep);transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(78,20,32,.55)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border-radius:var(--r-btn);font-weight:650;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s var(--ease),border-color .25s,color .25s,box-shadow .25s,transform .25s var(--ease);white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 1px 2px color-mix(in srgb,var(--primary-deep) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-primary:hover{background:var(--primary-deep);transform:translateY(-1px);box-shadow:0 8px 20px -8px color-mix(in srgb,var(--primary-deep) 55%,transparent)}
 .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:#D6C3C5;background:var(--tint)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -122,7 +126,7 @@ body.menu-open{overflow:hidden}
 .hero{position:relative;padding:176px 0 112px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;
   background:
-    radial-gradient(60% 50% at 85% 20%, rgba(123,30,46,.10), transparent 70%),
+    radial-gradient(60% 50% at 85% 20%, color-mix(in srgb,var(--primary) 10%,transparent), transparent 70%),
     radial-gradient(40% 40% at 10% 90%, rgba(212,162,76,.10), transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
   background-image:linear-gradient(rgba(35,20,22,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(35,20,22,.045) 1px,transparent 1px);
@@ -131,27 +135,48 @@ body.menu-open{overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:.86rem;font-weight:600;color:var(--muted);margin-bottom:28px}
 .badge i{width:22px;height:22px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
-.badge i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(123,30,46,.15)}
+.badge i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent)}
 .hero h1{font-size:clamp(2.5rem,4.7vw,4.3rem);font-weight:800;letter-spacing:-.045em;line-height:1.04;margin-bottom:26px;max-width:16ch;text-wrap:balance}
 .hero h1 .l2{color:var(--primary)}
 .hero-text{font-size:1.16rem;color:var(--muted);max-width:46ch;margin-bottom:38px}
 
 /* Rótulo nutricional (elemento-assinatura) */
-.label-wrap{position:relative}
-.label-wrap::before{content:"";position:absolute;inset:24px -18px -18px 24px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--primary),var(--primary-deep));opacity:.9}
-.label{position:relative;background:var(--surface);border-radius:var(--r-md);padding:26px 26px 22px;box-shadow:var(--shadow-lg);border:1px solid rgba(35,20,22,.08)}
-.label h2{font-size:2rem;font-weight:800;letter-spacing:-.04em;margin:0;padding-bottom:8px;border-bottom:1px solid var(--ink)}
-.label .serving{display:flex;justify-content:space-between;font-size:.86rem;padding:8px 0;border-bottom:8px solid var(--ink)}
-.label .head{display:flex;justify-content:space-between;font-size:.74rem;font-weight:750;padding:7px 0 5px;border-bottom:3px solid var(--ink)}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
-.row:last-child{border-bottom:0}
-.row b{font-weight:700;flex-shrink:0}
-.row span{text-align:right;color:var(--muted)}
-.label .rows-end{border-top:5px solid var(--ink)}
-.ingr{font-size:.76rem;line-height:1.5;color:var(--muted);padding-top:12px;border-top:5px solid var(--ink)}
-.ingr b{color:var(--ink)}
+/* Composição de cartões do topo */
+.showcase{position:relative;padding:44px 34px 92px;perspective:1200px}
+.showcase::before{content:"";position:absolute;inset:6% 4% 8% 10%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--primary) 28%,transparent),rgba(212,162,76,.12) 60%,transparent);filter:blur(30px);z-index:0}
+.profile{position:relative;z-index:1;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:28px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 2px 4px rgba(35,20,22,.04),0 40px 80px -30px color-mix(in srgb,var(--primary-deep) 38%,transparent);transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.profile-top{display:flex;align-items:center;gap:16px}
+.pf-avatar{width:72px;height:72px;border-radius:22px;flex-shrink:0;background:linear-gradient(150deg,var(--primary),var(--primary-deep));color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.5rem;letter-spacing:-.03em;overflow:hidden;box-shadow:0 10px 20px -10px color-mix(in srgb,var(--primary-deep) 60%,transparent)}
+.pf-avatar img{width:100%;height:100%;object-fit:cover}
+.pf-name{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;display:flex;align-items:center;gap:7px}
+.pf-name svg{width:20px;height:20px;color:var(--primary);flex-shrink:0}
+.pf-role{color:var(--muted);font-size:.95rem}
+.pf-sep{height:1px;background:var(--line);margin:22px 0}
+.pf-label{font-size:.8rem;font-weight:650;color:var(--muted);margin-bottom:10px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pf-chip{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--tint);color:var(--primary-deep)}
+.pf-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);opacity:.7}
+.pf-rows{display:grid;gap:12px}
+.pf-row{display:flex;align-items:center;gap:12px;font-size:.93rem}
+.pf-row .ic{width:36px;height:36px;border-radius:11px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--primary);flex-shrink:0}
+.pf-row .ic svg{width:18px;height:18px}
+.pf-row small{display:block;color:var(--muted);font-size:.78rem;line-height:1.2}
+.pf-row b{font-weight:650}
+
+.float{position:absolute;z-index:2;transition:transform .5s var(--ease)}
+.f-edu{top:0;right:0;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;box-shadow:0 20px 40px -18px rgba(35,20,22,.35)}
+.f-edu .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--accent),#B9832F);color:#fff;display:grid;place-items:center}
+.f-edu .ic svg{width:22px;height:22px}
+.f-edu b{display:block;font-size:.92rem;line-height:1.2}
+.f-edu small{display:block;font-size:.78rem;color:var(--muted)}
+.f-now{bottom:0;left:0;max-width:300px;background:linear-gradient(150deg,var(--primary),var(--primary-deep));color:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 24px 44px -18px color-mix(in srgb,var(--primary-deep) 60%,transparent)}
+.f-now .now-tag{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;color:#F3D9A3;margin-bottom:6px}
+.f-now .now-tag i{width:7px;height:7px;border-radius:50%;background:#5BD38A;box-shadow:0 0 0 3px rgba(91,211,138,.25);animation:pulse 2.4s ease-in-out infinite}
+.f-now p{font-size:.95rem;font-weight:600;line-height:1.35}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(91,211,138,0)}}
 
 /* =========================================================
+   SOBRE/* =========================================================
    SOBRE
    ========================================================= */
 .about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:88px;align-items:center}
@@ -171,20 +196,20 @@ body.menu-open{overflow:hidden}
 /* =========================================================
    ETAPAS
    ========================================================= */
-.process{background:var(--primary-deep);color:#F6ECEE;position:relative;overflow:hidden}
+.process{background:var(--primary-deep);color:color-mix(in srgb,var(--primary) 6%,#fff);position:relative;overflow:hidden}
 .process::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 100% 0%,rgba(212,162,76,.12),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(255,255,255,.05),transparent 70%)}
 .process .wrap{position:relative}
-.process .lead{color:#D9BEC2}
+.process .lead{color:color-mix(in srgb,var(--primary) 18%,#fff)}
 .stages{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:28px}
 .stages::-webkit-scrollbar{display:none}
-.stage{background:transparent;border:0;color:#D9BEC2;border-radius:999px;padding:10px 18px;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.stage{background:transparent;border:0;color:color-mix(in srgb,var(--primary) 18%,#fff);border-radius:999px;padding:10px 18px;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .stage .n{font-size:.75rem;opacity:.6;font-variant-numeric:tabular-nums}
 .stage:hover{color:#fff}
 .stage[aria-selected="true"]{background:#fff;color:var(--primary-deep);box-shadow:0 4px 14px -4px rgba(0,0,0,.35)}
 .stage[aria-selected="true"] .n{opacity:1;color:var(--primary)}
 .stage-panel{display:grid;grid-template-columns:1fr 1fr;gap:56px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:48px}
 .stage-panel h3{font-size:2rem;letter-spacing:-.03em;color:#fff;margin-bottom:12px}
-.stage-panel p{color:#D9BEC2}
+.stage-panel p{color:color-mix(in srgb,var(--primary) 18%,#fff)}
 .stage-panel ul{list-style:none}
 .stage-panel li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;gap:14px;align-items:flex-start}
 .stage-panel li:first-child{padding-top:0}
@@ -268,7 +293,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:24px;cursor:poin
 .timeline li{display:grid;grid-template-columns:120px 1fr;gap:60px;padding:0 0 48px;position:relative}
 .timeline li:last-child{padding-bottom:0}
 .timeline li::after{content:"";position:absolute;left:145px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px solid var(--primary)}
-.timeline li:first-child::after{background:var(--primary);box-shadow:0 0 0 5px rgba(123,30,46,.12)}
+.timeline li:first-child::after{background:var(--primary);box-shadow:0 0 0 5px color-mix(in srgb,var(--primary) 12%,transparent)}
 .year{font-size:.9rem;font-weight:650;color:var(--muted);text-align:right;padding-top:2px}
 .timeline h3{margin-bottom:2px}
 .where{color:var(--primary);font-weight:600;font-size:.95rem;margin-bottom:8px}
@@ -283,7 +308,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:24px;cursor:poin
 .contact-card::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,.08);left:-120px;bottom:-200px}
 .contact-card>*{position:relative;z-index:1}
 .contact h2{font-size:clamp(2.2rem,4.2vw,3.4rem)}
-.contact .lead{color:#E8CFD3}
+.contact .lead{color:color-mix(in srgb,var(--primary) 18%,#fff)}
 .channels{list-style:none;margin-top:40px}
 .channels li{border-top:1px solid rgba(255,255,255,.14)}
 .channels li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
@@ -294,7 +319,7 @@ form{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);paddin
 .field{margin-bottom:18px}
 .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:7px}
 .field input,.field select,.field textarea{width:100%;font:inherit;font-size:.98rem;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(123,30,46,.1)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 10%,transparent)}
 .field textarea{min-height:120px;resize:vertical}
 .err{display:none;color:#B3261E;font-size:.84rem;margin-top:6px}
 .field.invalid input,.field.invalid textarea{border-color:#B3261E}
@@ -319,11 +344,50 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px;font-size:.93rem}
 
 .loading{padding:200px 24px;text-align:center;color:var(--muted)}
 
-/* Botão flutuante do WhatsApp */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:80;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 16px;border-radius:999px;background:#1FAF55;color:#fff;text-decoration:none;font-weight:650;font-size:.95rem;box-shadow:0 10px 30px -8px rgba(18,90,45,.55);transition:transform .3s var(--ease),box-shadow .3s,opacity .3s,visibility .3s}
+/* Widget de WhatsApp */
+.wa{position:fixed;right:22px;bottom:22px;z-index:85;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.wa-float{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#1FAF55;color:#fff;font:inherit;font-weight:650;font-size:.95rem;cursor:pointer;box-shadow:0 10px 30px -8px rgba(18,90,45,.55);transition:transform .3s var(--ease),box-shadow .3s,background .3s}
 .wa-float:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(18,90,45,.65)}
 .wa-float svg{width:26px;height:26px;flex-shrink:0}
-body.menu-open .wa-float{opacity:0;visibility:hidden}
+.wa-float .x{display:none;font-size:1.7rem;line-height:1;font-weight:400}
+.wa.open .wa-float{background:#128C4A}
+.wa.open .wa-float .ico{display:none}
+.wa.open .wa-float .x{display:block}
+.wa.open .wa-float{width:56px;padding:0;justify-content:center}
+.wa.open .wa-float .lbl{display:none}
+body.menu-open .wa{opacity:0;visibility:hidden}
+
+.wa-panel{width:360px;max-width:calc(100vw - 28px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(35,20,22,.45),0 0 0 1px rgba(35,20,22,.06);transform-origin:bottom right;opacity:0;transform:translateY(12px) scale(.96);visibility:hidden;transition:opacity .25s var(--ease),transform .3s var(--ease),visibility .3s}
+.wa.open .wa-panel{opacity:1;transform:none;visibility:visible}
+.wa-head{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 18px;background:#075E54;color:#fff}
+.wa-avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:linear-gradient(150deg,var(--primary),var(--primary-deep));display:grid;place-items:center;font-weight:800;font-size:.95rem;overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+.wa-avatar img{width:100%;height:100%;object-fit:cover}
+.wa-head b{display:block;font-size:1rem;line-height:1.2}
+.wa-head small{display:block;font-size:.8rem;opacity:.8}
+.wa-close{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.wa-close:hover{background:rgba(255,255,255,.22)}
+.wa-body{min-height:230px;max-height:min(46vh,340px);overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:10px;background-color:#EFEAE2;background-image:radial-gradient(rgba(7,94,84,.07) 1.2px,transparent 1.2px);background-size:16px 16px}
+.wa-msg{max-width:85%;padding:9px 12px 20px;border-radius:12px;font-size:.93rem;line-height:1.45;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:waIn .3s var(--ease)}
+.wa-msg time{position:absolute;right:10px;bottom:4px;font-size:.68rem;color:#667781}
+.wa-msg.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.wa-msg.out{background:#D9FDD3;align-self:flex-end;border-top-right-radius:4px;white-space:pre-wrap}
+.wa-msg.note a{color:#075E54;font-weight:700;display:block;margin-top:2px}
+.wa-msg.note{align-self:center;background:#FFF3C4;color:#54473A;font-size:.8rem;padding:6px 12px;box-shadow:none;border-radius:8px}
+.wa-typing{align-self:flex-start;background:#fff;border-radius:12px;border-top-left-radius:4px;padding:12px 14px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa-typing i{width:7px;height:7px;border-radius:50%;background:#9AA5AC;animation:waDot 1s infinite}
+.wa-typing i:nth-child(2){animation-delay:.15s}.wa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes waDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes waIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wa-quick{display:flex;flex-wrap:wrap;gap:6px;animation:waIn .3s var(--ease)}
+.wa-quick button{font:inherit;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid rgba(7,94,84,.25);background:#fff;color:#075E54;cursor:pointer;transition:background .2s}
+.wa-quick button:hover{background:#E7F5EE}
+.wa-input{display:flex;align-items:flex-end;gap:8px;padding:10px;background:#F0F2F5}
+.wa-input textarea{flex:1;font:inherit;font-size:.93rem;line-height:1.4;resize:none;border:0;border-radius:20px;padding:10px 14px;max-height:110px;background:#fff;color:var(--ink)}
+.wa-input textarea:focus{outline:2px solid #1FAF55}
+.wa-send{width:42px;height:42px;border-radius:50%;border:0;background:#1FAF55;color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:background .2s}
+.wa-send:hover{background:#128C4A}
+.wa-send svg{width:20px;height:20px;margin-left:2px}
+.wa-foot{font-size:.72rem;color:#667781;text-align:center;padding:0 12px 10px;background:#F0F2F5}
 .form-note{font-size:.8rem;color:var(--muted);margin-top:12px;text-align:center}
 .form-note a{color:var(--primary)}
 .form-status.error{color:#B3261E}
@@ -347,7 +411,7 @@ body.menu-open .wa-float{opacity:0;visibility:hidden}
   .hero{padding:140px 0 80px}
   .hero .wrap,.about .wrap,.services .wrap,.sim-grid,.contact-card,.stage-panel{grid-template-columns:1fr}
   .hero .wrap{gap:56px}
-  .label-wrap{max-width:460px}
+  .showcase{max-width:520px}
   .about .wrap,.services .wrap{gap:48px}
   .portrait,.photo{max-width:440px}
   .services .intro{position:static}
@@ -372,11 +436,16 @@ body.menu-open .wa-float{opacity:0;visibility:hidden}
   .timeline li::after{left:0}
   .year{text-align:left}
   .contact-card{border-radius:24px;padding:36px 22px}
-  .label-wrap::before{inset:16px -8px -10px 16px}
+  .showcase{padding:52px 6px 104px}
+  .f-edu{right:-4px}
+  .f-now{left:-4px;max-width:270px}
+  .profile{padding:22px}
   .foot-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
-  .wa-float{right:14px;bottom:14px;width:56px;padding:0;justify-content:center}
-  .wa-float span{display:none}
+  .wa{right:14px;bottom:14px}
+  .wa-float{width:56px;padding:0;justify-content:center}
+  .wa-float .lbl{display:none}
+  .wa-panel{width:calc(100vw - 28px)}
   .channels a{flex-direction:column;gap:2px}
   .channels small{text-align:left}
 }
@@ -442,15 +511,34 @@ body.menu-open .wa-float{opacity:0;visibility:hidden}
           <a href="#como-funciona" class="btn btn-ghost" id="heroBtn2"></a>
         </div>
       </div>
-      <div class="label-wrap">
-        <aside class="label" aria-label="Resumo profissional em formato de rótulo nutricional">
-          <h2 id="rotTitulo"></h2>
-          <div class="serving"><span id="rotPorcao"></span><span id="rotRend"></span></div>
-          <div class="head"><span>Informação</span><span>Detalhe</span></div>
-          <div id="rotRows"></div>
-          <div class="rows-end"></div>
-          <p class="ingr" id="rotIngr"></p>
-        </aside>
+      <div class="showcase" id="showcase" aria-label="Resumo profissional">
+        <div class="float f-edu" data-depth="18">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
+          <span><b id="cdFormacao"></b><small id="cdFormacaoSub"></small></span>
+        </div>
+
+        <article class="profile" id="profileCard">
+          <div class="profile-top">
+            <div class="pf-avatar" id="pfAvatar"></div>
+            <div>
+              <div class="pf-name"><span id="pfNome"></span><svg viewBox="0 0 24 24" fill="currentColor" aria-label="Perfil verificado"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7.9-2.9-.9-2.9 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="pf-role" id="pfCargo"></div>
+            </div>
+          </div>
+          <div class="pf-sep"></div>
+          <div class="pf-label">Especialidades</div>
+          <div class="pf-chips" id="pfChips"></div>
+          <div class="pf-sep"></div>
+          <div class="pf-rows">
+            <div class="pf-row"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Atendimento</small><b id="pfAtendimento"></b></span></div>
+            <div class="pf-row"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2M4 12h16"/></svg></span><span><small>Formato</small><b id="pfFormato"></b></span></div>
+          </div>
+        </article>
+
+        <div class="float f-now" data-depth="26">
+          <span class="now-tag"><i aria-hidden="true"></i><span id="cdAtualTitulo"></span></span>
+          <p id="cdAtualTexto"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -586,10 +674,24 @@ body.menu-open .wa-float{opacity:0;visibility:hidden}
   </section>
 </main>
 
-<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" hidden>
-  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
-  <span>Fale no WhatsApp</span>
-</a>
+<div class="wa" id="wa" hidden>
+  <div class="wa-panel" id="waPanel" role="dialog" aria-labelledby="waTitle" aria-hidden="true">
+    <header class="wa-head">
+      <div class="wa-avatar" id="waAvatar" aria-hidden="true"></div>
+      <div><b id="waTitle"></b><small id="waSub"></small></div>
+      <button type="button" class="wa-close" id="waClose" aria-label="Fechar conversa">&times;</button>
+    </header>
+    <div class="wa-body" id="waBody" aria-live="polite"></div>
+    <form class="wa-input" id="waForm">
+      <textarea id="waText" rows="1" placeholder="Digite sua mensagem…" aria-label="Sua mensagem"></textarea>
+      <button type="submit" class="wa-send" aria-label="Enviar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.5-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.3-1.2 1L4 11l9 1-9 1-1.8 6.4c-.2.7.5 1.3 1.2 1z"/></svg></button>
+    </form>
+    <p class="wa-foot">Ao enviar, a conversa continua no WhatsApp.</p>
+  </div>
+  <button type="button" class="wa-float" id="waFloat" aria-expanded="false" aria-controls="waPanel" aria-label="Conversar pelo WhatsApp">
+    <svg class="ico" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span class="x" aria-hidden="true">&times;</span><span class="lbl">Fale no WhatsApp</span>
+  </button>
+</div>
 
 <!-- ================= RODAPÉ ================= -->
 <footer id="footer" hidden>
@@ -644,18 +746,16 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setText = (id, v) => { $(id).textContent = v ?? ''; };
 
-fetch('content/site.json', {cache: 'no-store'})
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(render)
+Promise.all([
+  fetch('content/site.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  window.TEMA
+]).then(([dados, tema]) => render(dados, tema))
   .catch(() => {
     $('loading').innerHTML = 'Não foi possível carregar o conteúdo.<br><small>Se você abriu o arquivo direto do computador, use um servidor local (veja o LEIA-ME).</small>';
   });
 
-function render(d) {
+function render(d, tema = {}) {
   /* Cores e SEO */
-  const root = document.documentElement.style;
-  if (d.cores?.principal) root.setProperty('--primary', d.cores.principal);
-  if (d.cores?.destaque) root.setProperty('--accent', d.cores.destaque);
   document.title = d.seo?.titulo || document.title;
   document.querySelector('meta[name="description"]').content = d.seo?.descricao || '';
 
@@ -672,14 +772,15 @@ function render(d) {
   setText('heroTitulo', h.titulo); setText('heroTituloDestaque', h.titulo_destaque);
   setText('heroTexto', h.texto); setText('heroBtn1', h.botao_principal); setText('heroBtn2', h.botao_secundario);
 
-  /* Rótulo */
-  const r = d.rotulo;
-  setText('rotTitulo', r.titulo); setText('rotPorcao', r.porcao); setText('rotRend', r.rendimento);
-  $('rotRows').innerHTML = (r.itens || []).map(c => `<div class="row"><b>${esc(c.nome)}</b><span>${esc(c.valor)}</span></div>`).join('');
-  $('rotIngr').innerHTML =
-    (r.ingredientes ? `<b>INGREDIENTES:</b> ${esc(r.ingredientes)} ` : '') +
-    (r.contem ? `<b>CONTÉM:</b> ${esc(r.contem)} ` : '') +
-    (r.nao_contem ? `<b>NÃO CONTÉM:</b> ${esc(r.nao_contem)}` : '');
+  /* Cartão do topo */
+  const cd = d.cartao || {};
+  setText('pfNome', nomeCompleto); setText('pfCargo', cd.cargo);
+  $('pfAvatar').innerHTML = d.sobre?.foto ? `<img src="${esc(d.sobre.foto)}" alt="">` : esc(iniciais);
+  $('pfChips').innerHTML = (cd.especialidades || []).map(e => `<span class="pf-chip">${esc(e)}</span>`).join('');
+  setText('pfAtendimento', cd.atendimento); setText('pfFormato', cd.formato);
+  setText('cdFormacao', cd.formacao); setText('cdFormacaoSub', cd.formacao_detalhe);
+  setText('cdAtualTitulo', cd.atual_titulo); setText('cdAtualTexto', cd.atual_texto);
+  setupTilt();
 
   /* Sobre */
   const s = d.sobre;
@@ -748,11 +849,8 @@ function render(d) {
   $('assunto').innerHTML = [...(sv.lista || []).map(x => x.titulo), 'Outro assunto'].map(t => `<option>${esc(t)}</option>`).join('');
   setupForm(c.email);
 
-  /* WhatsApp flutuante */
-  if (c.whatsapp) {
-    const wa = 'https://wa.me/' + String(c.whatsapp).replace(/\D/g, '') + (c.whatsapp_mensagem ? '?text=' + encodeURIComponent(c.whatsapp_mensagem) : '');
-    $('waFloat').href = wa; $('waFloat').hidden = false;
-  }
+  /* Widget de WhatsApp */
+  if (c.whatsapp && tema.chat_whatsapp !== false) setupWhatsApp(c, nomeCompleto, iniciais, cd.cargo, sv.lista || [], d.sobre?.foto);
 
   /* Rodapé */
   setText('footText', d.seo?.descricao || h.texto);
@@ -760,10 +858,16 @@ function render(d) {
 
   /* Mostrar tudo */
   $('loading').remove();
-  const esconder = {simulador: !showSim, 'como-funciona': !showComo, faq: !showFaq};
+  const sc = tema.secoes || {};
+  const esconder = {
+    sobre: sc.sobre === false, processo: sc.etapas === false, servicos: sc.servicos === false,
+    'como-funciona': !showComo || sc.como_funciona === false, simulador: !showSim || sc.simulador === false,
+    trajetoria: sc.trajetoria === false, faq: !showFaq || sc.faq === false
+  };
   document.querySelectorAll('main section').forEach(sec => { sec.hidden = !!esconder[sec.id]; });
-  document.querySelectorAll('a[href="#como-funciona"]').forEach(a => a.hidden = !showComo);
-  document.querySelectorAll('a[href="#faq"]').forEach(a => a.hidden = !showFaq);
+  Object.keys(esconder).forEach(id => document.querySelectorAll(`a[href="#${id}"]`).forEach(a => {
+    a.hidden = esconder[id]; const li = a.closest('li'); if (li) li.hidden = esconder[id];
+  }));
   $('footer').hidden = false;
   startEffects();
   updateNav();
@@ -790,6 +894,95 @@ function countUp(el) {
     el.textContent = '+' + Math.round(end * (1 - Math.pow(1 - p, 3)));
     if (p < 1) requestAnimationFrame(step);
   })(start);
+}
+
+/* ---------- Widget de WhatsApp ---------- */
+function setupWhatsApp(c, nome, iniciais, cargo, servicos, foto) {
+  const numero = String(c.whatsapp).replace(/\D/g, '');
+  const wa = $('wa'), panel = $('waPanel'), btn = $('waFloat'), body = $('waBody'), text = $('waText');
+  const hora = () => new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+  let started = false;
+
+  $('waTitle').textContent = nome;
+  $('waSub').textContent = cargo || 'Responde pelo WhatsApp';
+  $('waAvatar').innerHTML = foto ? `<img src="${esc(foto)}" alt="">` : esc(iniciais);
+  wa.hidden = false;
+
+  function bubble(cls, html) {
+    const el = document.createElement('div');
+    el.className = 'wa-msg ' + cls;
+    el.innerHTML = html + (cls === 'note' ? '' : `<time>${hora()}</time>`);
+    body.appendChild(el); body.scrollTop = body.scrollHeight;
+    return el;
+  }
+  function start() {
+    started = true;
+    const saudacao = c.whatsapp_saudacao || `Olá! Sou a ${nome.split(' ')[0]}. Como posso ajudar o seu negócio?`;
+    const showGreeting = () => {
+      bubble('in', esc(saudacao));
+      const q = document.createElement('div');
+      q.className = 'wa-quick';
+      q.innerHTML = ['Solicitar orçamento', ...servicos.map(s => s.titulo).slice(0, 4), 'Outro assunto']
+        .map(t => `<button type="button">${esc(t)}</button>`).join('');
+      q.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const t = b.textContent;
+        text.value = t === 'Solicitar orçamento' ? 'Olá! Vim pelo site e gostaria de solicitar um orçamento.'
+          : t === 'Outro assunto' ? 'Olá! Vim pelo site e gostaria de conversar sobre '
+          : `Olá! Vim pelo site e tenho interesse em: ${t}.`;
+        autosize(); text.focus(); text.setSelectionRange(text.value.length, text.value.length);
+      });
+      body.appendChild(q); body.scrollTop = body.scrollHeight;
+    };
+    if (reduce) return showGreeting();
+    const typing = document.createElement('div');
+    typing.className = 'wa-typing'; typing.innerHTML = '<i></i><i></i><i></i>';
+    typing.setAttribute('aria-label', 'digitando');
+    body.appendChild(typing);
+    setTimeout(() => { typing.remove(); showGreeting(); }, 900);
+  }
+  function setOpen(open) {
+    wa.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', !open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Fechar conversa' : 'Conversar pelo WhatsApp');
+    if (open) { if (!started) start(); setTimeout(() => text.focus({preventScroll: true}), 250); }
+  }
+  function autosize() { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight, 110) + 'px'; }
+
+  btn.addEventListener('click', () => setOpen(!wa.classList.contains('open')));
+  $('waClose').addEventListener('click', () => { setOpen(false); btn.focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wa.classList.contains('open')) { setOpen(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (e.isTrusted && wa.classList.contains('open') && !wa.contains(e.target)) setOpen(false); });
+  text.addEventListener('input', autosize);
+  text.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('waForm').requestSubmit(); } });
+
+  $('waForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = text.value.trim() || c.whatsapp_mensagem || 'Olá! Vim pelo site.';
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+    bubble('out', esc(msg));
+    text.value = ''; autosize();
+    bubble('note', `Abrindo o WhatsApp… <a href="${url}" target="_blank" rel="noopener">Se não abrir, toque aqui</a>`);
+    /* Abre por um link de verdade: funciona no celular, no computador e em navegadores que bloqueiam pop-ups */
+    const a = Object.assign(document.createElement('a'), {href: url, target: '_blank', rel: 'noopener'});
+    wa.appendChild(a); a.click(); a.remove();
+  });
+}
+
+/* ---------- Efeito 3D leve nos cartões do topo ---------- */
+function setupTilt() {
+  const box = $('showcase'), card = $('profileCard'), floats = box.querySelectorAll('.float');
+  if (reduce || !matchMedia('(hover: hover)').matches) return;
+  box.addEventListener('mousemove', e => {
+    const r = box.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    floats.forEach(f => { const k = +f.dataset.depth; f.style.transform = `translate(${x * k}px, ${y * k}px)`; });
+  });
+  box.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    floats.forEach(f => f.style.transform = '');
+  });
 }
 
 /* ---------- Menu ---------- */

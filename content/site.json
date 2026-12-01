@@ -3,10 +3,6 @@
     "titulo": "Betina Backes · Engenheira de Alimentos em Porto Alegre",
     "descricao": "Engenheira de alimentos formada pela UFRGS. Desenvolvimento de produtos, Boas Práticas, APPCC, rotulagem e gestão da produção. Atendimento em Porto Alegre e online."
   },
-  "cores": {
-    "principal": "#7B1E2E",
-    "destaque": "#D4A24C"
-  },
   "hero": {
     "local": "Porto Alegre, RS · presencial e online",
     "nome": "Betina",
@@ -17,39 +13,21 @@
     "botao_principal": "Solicitar orçamento",
     "botao_secundario": "Como funciona"
   },
-  "rotulo": {
-    "titulo": "Informação profissional",
-    "porcao": "Porção: 1 projeto",
-    "rendimento": "Presencial e online",
-    "itens": [
-      {
-        "nome": "Formação",
-        "valor": "Engenharia de Alimentos, UFRGS"
-      },
-      {
-        "nome": "Experiência atual",
-        "valor": "Gestão de toda a produção, Bella Gula"
-      },
-      {
-        "nome": "Boas Práticas",
-        "valor": "Manual de BPF, POPs e APPCC"
-      },
-      {
-        "nome": "Produtos",
-        "valor": "Desenvolvimento e formulação"
-      },
-      {
-        "nome": "Rotulagem",
-        "valor": "Tabela nutricional e alergênicos"
-      },
-      {
-        "nome": "Atendimento",
-        "valor": "Porto Alegre e online"
-      }
+  "cartao": {
+    "cargo": "Engenheira de Alimentos",
+    "especialidades": [
+      "Boas Práticas",
+      "APPCC",
+      "Rotulagem",
+      "Novos produtos",
+      "Gestão da produção"
     ],
-    "ingredientes": "rigor técnico, curiosidade científica, organização, Boas Práticas de Fabricação, comunicação clara.",
-    "contem": "atenção aos detalhes.",
-    "nao_contem": "atalhos."
+    "atendimento": "Porto Alegre e online",
+    "formato": "Presencial ou por videochamada",
+    "formacao": "Formada pela UFRGS",
+    "formacao_detalhe": "Engenharia de Alimentos",
+    "atual_titulo": "Hoje",
+    "atual_texto": "Responsável por gerenciar toda a produção da fábrica da Bella Gula"
   },
   "sobre": {
     "titulo": "Ciência que vira produto na prateleira",
@@ -266,6 +244,7 @@
     "email": "contato@betinabackes.com.br",
     "whatsapp": "5551000000000",
     "whatsapp_exibicao": "(51) 00000-0000",
+    "whatsapp_saudacao": "Olá! 👋 Sou a Betina, engenheira de alimentos. Como posso ajudar o seu negócio?",
     "linkedin": "",
     "instagram": "",
     "whatsapp_mensagem": "Olá, Betina! Vim pelo site e gostaria de conversar sobre um projeto."

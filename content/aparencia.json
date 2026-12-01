@@ -1,0 +1,21 @@
+{
+  "cores": {
+    "principal": "#7B1E2E",
+    "destaque": "#D4A24C",
+    "fundo": "#FBF8F8",
+    "texto": "#231416"
+  },
+  "fonte_titulos": "Manrope",
+  "fonte_texto": "Manrope",
+  "cantos": "Arredondados",
+  "secoes": {
+    "sobre": true,
+    "etapas": true,
+    "servicos": true,
+    "como_funciona": true,
+    "simulador": true,
+    "trajetoria": true,
+    "faq": true
+  },
+  "chat_whatsapp": true
+}
