@@ -1,24 +1,213 @@
-# Configuração do painel de administração (Decap CMS)
-# O painel fica em: https://SEU-SITE.netlify.app/admin
+# =========================================================
+# Painel de administração (Decap CMS)
+# Endereço: https://betinabackes.netlify.app/admin
+# =========================================================
 
 backend:
   name: git-gateway
   branch: main
+  commit_messages:
+    update: "Painel: atualiza {{slug}}"
+    uploadMedia: "Painel: envia arquivo {{path}}"
+    deleteMedia: "Painel: apaga arquivo {{path}}"
 
 locale: pt
 site_url: https://betinabackes.netlify.app
 display_url: https://betinabackes.netlify.app
-logo_url: /favicon.svg
+logo:
+  src: /favicon.svg
+  show_in_header: false
 
 media_folder: images/uploads
 public_folder: /images/uploads
 
 collections:
-  - name: site
-    label: Site
+
+  # ---------------------------------------------------------
+  - name: pagina
+    label: "📝 Página inicial"
+    label_singular: "seção"
+    description: "Os textos do site, seção por seção, na ordem em que aparecem. Ao abrir uma seção, a prévia ao lado mostra o site de verdade mudando enquanto você digita."
+    files:
+
+      - name: topo
+        label: "1. Topo da página"
+        file: content/topo.json
+        format: json
+        fields:
+          - label: Título e apresentação
+            name: hero
+            widget: object
+            fields:
+              - { label: Etiqueta de localização, name: local, widget: string, required: false, hint: "Aparece em cima do título. Ex.: Porto Alegre, RS · presencial e online" }
+              - { label: Título principal, name: titulo, widget: string, hint: "Ex.: Seu produto seguro, dentro da lei" }
+              - { label: Continuação do título (fica colorida), name: titulo_destaque, widget: string, hint: "Ex.: e pronto para a prateleira." }
+              - { label: Texto de apresentação, name: texto, widget: text }
+              - { label: Botão principal, name: botao_principal, widget: string, hint: "Leva ao formulário de contato" }
+              - { label: Botão secundário, name: botao_secundario, widget: string, hint: "Leva à seção Como funciona" }
+              - { label: Nome, name: nome, widget: string, hint: "Aparece no menu e no cartão" }
+              - { label: Sobrenome, name: sobrenome, widget: string }
+          - label: Cartão de perfil (à direita do título)
+            name: cartao
+            widget: object
+            fields:
+              - { label: Cargo, name: cargo, widget: string, hint: "Aparece abaixo do nome" }
+              - { label: Especialidades, name: especialidades, widget: list, hint: "Separe por vírgula. Ex.: Boas Práticas, APPCC, Rotulagem" }
+              - { label: Atendimento, name: atendimento, widget: string }
+              - { label: Formato, name: formato, widget: string }
+              - { label: Selo dourado (título), name: formacao, widget: string, hint: "Ex.: Formada pela UFRGS" }
+              - { label: Selo dourado (detalhe), name: formacao_detalhe, widget: string }
+              - { label: Cartão colorido (etiqueta), name: atual_titulo, widget: string, hint: "Ex.: Hoje" }
+              - { label: Cartão colorido (texto), name: atual_texto, widget: text }
+
+      - name: sobre
+        label: "2. Sobre (com a foto)"
+        file: content/sobre.json
+        format: json
+        fields:
+          - { label: Foto, name: foto, widget: image, required: false, choose_url: false, hint: "Uma foto vertical, de boa qualidade. Aparece no Sobre e no cartão do topo." }
+          - { label: Título, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+          - label: Parágrafos
+            name: paragrafos
+            widget: list
+            summary: "{{fields.texto}}"
+            add_to_top: false
+            label_singular: parágrafo
+            fields:
+              - { label: Texto, name: texto, widget: text }
+          - label: Números
+            name: numeros
+            widget: list
+            required: false
+            label_singular: número
+            hint: "Opcional. Ex.: +40 projetos acompanhados. Deixe vazio para esconder."
+            summary: "+{{fields.valor}} {{fields.texto}}"
+            fields:
+              - { label: Número, name: valor, widget: number, value_type: int, min: 0 }
+              - { label: Descrição, name: texto, widget: string }
+
+      - name: etapas
+        label: "3. Do campo à prateleira (etapas)"
+        file: content/etapas.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+          - label: Etapas
+            name: lista
+            widget: list
+            label_singular: etapa
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: Nome da etapa, name: titulo, widget: string }
+              - { label: Descrição, name: descricao, widget: text }
+              - { label: O que faço nesta etapa, name: itens, widget: list, field: { label: Item, name: item, widget: string } }
+
+      - name: servicos
+        label: "4. Serviços"
+        file: content/servicos.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+          - { label: Texto do botão, name: botao, widget: string }
+          - label: Serviços
+            name: lista
+            widget: list
+            label_singular: serviço
+            summary: "{{fields.titulo}}"
+            hint: "Estes serviços também aparecem na Área do cliente e no chat do WhatsApp."
+            fields:
+              - { label: Nome do serviço, name: titulo, widget: string }
+              - { label: Descrição, name: descricao, widget: text }
+              - { label: Etiquetas, name: tags, widget: list, required: false, hint: "Separe por vírgula" }
+
+      - name: como_funciona
+        label: "5. Como funciona"
+        file: content/como-funciona.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+          - label: Passos
+            name: passos
+            widget: list
+            label_singular: passo
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: Título do passo, name: titulo, widget: string }
+              - { label: Descrição, name: descricao, widget: text }
+
+      - name: simulador
+        label: "6. Simulador de pasteurização"
+        file: content/simulador.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+
+      - name: trajetoria
+        label: "7. Trajetória"
+        file: content/trajetoria.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+          - label: Experiências e formação (a primeira fica no topo)
+            name: lista
+            widget: list
+            label_singular: item
+            summary: "{{fields.periodo}} · {{fields.cargo}}"
+            fields:
+              - { label: Período, name: periodo, widget: string, hint: "Ex.: 2021 até hoje" }
+              - { label: Cargo ou curso, name: cargo, widget: string }
+              - { label: Empresa ou instituição, name: local, widget: string }
+              - { label: Descrição, name: descricao, widget: text }
+
+      - name: faq
+        label: "8. Perguntas frequentes"
+        file: content/perguntas.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+          - label: Perguntas
+            name: perguntas
+            widget: list
+            label_singular: pergunta
+            summary: "{{fields.pergunta}}"
+            fields:
+              - { label: Pergunta, name: pergunta, widget: string }
+              - { label: Resposta, name: resposta, widget: text }
+
+  # ---------------------------------------------------------
+  - name: contato
+    label: "📞 Contato e WhatsApp"
+    description: "E-mail, WhatsApp, redes sociais e o chat do site. As mensagens do formulário chegam pelo Netlify Forms."
+    files:
+      - name: contato
+        label: "Contato e WhatsApp"
+        file: content/contato.json
+        format: json
+        fields:
+          - { label: Título da seção de contato, name: titulo, widget: string }
+          - { label: Frase de destaque, name: destaque, widget: text }
+          - { label: E-mail, name: email, widget: string, hint: "Aparece no site e recebe as mensagens que não puderem ser enviadas pelo formulário." }
+          - { label: WhatsApp (só números, com 55 e DDD), name: whatsapp, widget: string, required: false, hint: "Ex.: 5551999998888. É para este número que o chat do site encaminha as conversas." }
+          - { label: WhatsApp (como aparece escrito no site), name: whatsapp_exibicao, widget: string, required: false, hint: "Ex.: (51) 99999-8888" }
+          - { label: Saudação do chat, name: whatsapp_saudacao, widget: text, required: false, hint: "Primeira mensagem que aparece quando o visitante abre o chat." }
+          - { label: Mensagem padrão do WhatsApp, name: whatsapp_mensagem, widget: string, required: false, hint: "Usada quando o visitante envia sem escrever nada." }
+          - { label: Link do LinkedIn, name: linkedin, widget: string, required: false, hint: "Ex.: https://www.linkedin.com/in/seu-perfil. Vazio = não aparece." }
+          - { label: Usuário do Instagram, name: instagram, widget: string, required: false, hint: "Ex.: betinabackes (sem @). Vazio = não aparece." }
+
+  # ---------------------------------------------------------
+  - name: aparencia
+    label: "🎨 Aparência"
+    description: "Estilo visual e seções do site. Para voltar ao visual original, escolha o estilo 'Padrão (bordô e dourado)' e publique."
     files:
       - name: aparencia
-        label: Aparência (cores, fontes e seções)
+        label: "Estilo, cores e seções"
         file: content/aparencia.json
         format: json
         fields:
@@ -27,7 +216,7 @@ collections:
             widget: select
             default: "Padrão (bordô e dourado)"
             options: ["Padrão (bordô e dourado)", "Azul profissional", "Verde natural", "Grafite elegante", "Personalizado"]
-            hint: "Para VOLTAR AO VISUAL ORIGINAL, escolha 'Padrão (bordô e dourado)' e publique. As cores e fontes abaixo só valem quando o estilo for 'Personalizado'."
+            hint: "Estilos prontos já vêm com cores e fontes que combinam. 'Personalizado' usa as escolhas do bloco abaixo."
           - label: Personalizado (só vale com o estilo 'Personalizado')
             name: personalizado
             widget: object
@@ -37,17 +226,17 @@ collections:
                 name: cores
                 widget: object
                 fields:
-                  - { label: Cor principal, name: principal, widget: color, hint: "Botões, títulos em destaque, seção escura e detalhes. Hoje: bordô." }
-                  - { label: Cor de destaque, name: destaque, widget: color, hint: "Detalhes em dourado (selo da UFRGS, etapa selecionada)." }
-                  - { label: Cor de fundo, name: fundo, widget: color, hint: "Fundo das páginas. Use uma cor bem clara." }
-                  - { label: Cor do texto, name: texto, widget: color, hint: "Use uma cor bem escura para o texto ficar legível." }
+                  - { label: Cor principal, name: principal, widget: color, hint: "Botões, destaques e a seção escura." }
+                  - { label: Cor de destaque, name: destaque, widget: color, hint: "Pequenos detalhes, como o selo dourado." }
+                  - { label: Cor de fundo, name: fundo, widget: color, hint: "Use uma cor bem clara." }
+                  - { label: Cor do texto, name: texto, widget: color, hint: "Use uma cor bem escura." }
               - { label: Fonte dos títulos, name: fonte_titulos, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"] }
-              - { label: Fonte do texto, name: fonte_texto, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"], hint: "Para o texto corrido, as fontes sem serifa são mais fáceis de ler." }
-              - { label: Cantos, name: cantos, widget: select, options: ["Arredondados", "Suaves", "Retos"], hint: "Formato dos cantos de botões, cartões e campos." }
-
+              - { label: Fonte do texto, name: fonte_texto, widget: select, options: ["Manrope", "Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Sora", "Montserrat", "Poppins", "Lora (serifada)", "Playfair Display (serifada)", "Fraunces (serifada)"], hint: "Para textos longos, fontes sem serifa são mais fáceis de ler." }
+              - { label: Cantos, name: cantos, widget: select, options: ["Arredondados", "Suaves", "Retos"] }
           - label: Seções que aparecem no site
             name: secoes
             widget: object
+            hint: "Desligue para esconder a seção. O menu se ajusta sozinho."
             fields:
               - { label: Sobre, name: sobre, widget: boolean, default: true }
               - { label: Do campo à prateleira (etapas), name: etapas, widget: boolean, default: true }
@@ -58,193 +247,27 @@ collections:
               - { label: Perguntas frequentes, name: faq, widget: boolean, default: true }
           - { label: Mostrar o chat do WhatsApp, name: chat_whatsapp, widget: boolean, default: true }
 
-      - name: conteudo
-        label: Conteúdo do site
-        file: content/site.json
-        format: json
-        fields:
-
-          - label: Topo da página
-            name: hero
-            widget: object
-            fields:
-              - { label: Local de atendimento, name: local, widget: string, required: false }
-              - { label: Nome (aparece no menu), name: nome, widget: string }
-              - { label: Sobrenome (aparece no menu), name: sobrenome, widget: string }
-              - { label: Título principal, name: titulo, widget: string, hint: "Ex.: Seu produto seguro, dentro da lei" }
-              - { label: Continuação do título (em destaque), name: titulo_destaque, widget: string, hint: "Ex.: e pronto para a prateleira." }
-              - { label: Texto de apresentação, name: texto, widget: text }
-              - { label: Texto do botão principal, name: botao_principal, widget: string }
-              - { label: Texto do botão secundário, name: botao_secundario, widget: string }
-
-          - label: Cartão do topo
-            name: cartao
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Cargo, name: cargo, widget: string, hint: "Aparece abaixo do nome" }
-              - { label: Especialidades, name: especialidades, widget: list, hint: "Separe por vírgula" }
-              - { label: Atendimento, name: atendimento, widget: string, hint: "Ex.: Porto Alegre e online" }
-              - { label: Formato, name: formato, widget: string, hint: "Ex.: Presencial ou por videochamada" }
-              - { label: Selo de formação (título), name: formacao, widget: string, hint: "Ex.: Formada pela UFRGS" }
-              - { label: Selo de formação (detalhe), name: formacao_detalhe, widget: string }
-              - { label: Cartão bordô (etiqueta), name: atual_titulo, widget: string, hint: "Ex.: Hoje" }
-              - { label: Cartão bordô (texto), name: atual_texto, widget: text }
-
-          - label: Sobre
-            name: sobre
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Foto, name: foto, widget: image, required: false, hint: "De preferência uma foto vertical." }
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-              - label: Parágrafos
-                name: paragrafos
-                widget: list
-                summary: "{{fields.texto}}"
-                fields:
-                  - { label: Texto, name: texto, widget: text }
-              - label: Números
-                name: numeros
-                widget: list
-                required: false
-                hint: "Deixe vazio para esconder os números."
-                summary: "+{{fields.valor}} {{fields.texto}}"
-                fields:
-                  - { label: Número, name: valor, widget: number, value_type: int, min: 0 }
-                  - { label: Descrição, name: texto, widget: string }
-
-          - label: Etapas de atuação
-            name: etapas
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-              - label: Etapas
-                name: lista
-                widget: list
-                summary: "{{fields.titulo}}"
-                fields:
-                  - { label: Nome da etapa, name: titulo, widget: string }
-                  - { label: Descrição, name: descricao, widget: text }
-                  - { label: O que faço nesta etapa, name: itens, widget: list, field: { label: Item, name: item, widget: string } }
-
-          - label: Serviços
-            name: servicos
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-              - { label: Texto do botão, name: botao, widget: string }
-              - label: Serviços
-                name: lista
-                widget: list
-                summary: "{{fields.titulo}}"
-                fields:
-                  - { label: Nome do serviço, name: titulo, widget: string }
-                  - { label: Descrição, name: descricao, widget: text }
-                  - { label: Etiquetas, name: tags, widget: list, required: false, hint: "Separe por vírgula." }
-
-          - label: Como funciona
-            name: como_funciona
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-              - label: Passos
-                name: passos
-                widget: list
-                summary: "{{fields.titulo}}"
-                hint: "Deixe vazio para esconder esta seção."
-                fields:
-                  - { label: Título do passo, name: titulo, widget: string }
-                  - { label: Descrição, name: descricao, widget: text }
-
-          - label: Perguntas frequentes
-            name: faq
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-              - label: Perguntas
-                name: perguntas
-                widget: list
-                summary: "{{fields.pergunta}}"
-                hint: "Deixe vazio para esconder esta seção."
-                fields:
-                  - { label: Pergunta, name: pergunta, widget: string }
-                  - { label: Resposta, name: resposta, widget: text }
-
-          - label: Simulador de pasteurização
-            name: simulador
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-
-          - label: Trajetória
-            name: trajetoria
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-              - label: Itens (o primeiro fica no topo)
-                name: lista
-                widget: list
-                summary: "{{fields.periodo}} – {{fields.cargo}}"
-                fields:
-                  - { label: Período, name: periodo, widget: string, hint: "Ex.: 2021–hoje" }
-                  - { label: Cargo ou curso, name: cargo, widget: string }
-                  - { label: Empresa ou instituição, name: local, widget: string }
-                  - { label: Descrição, name: descricao, widget: text }
-
-          - label: Contato
-            name: contato
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título, name: titulo, widget: string }
-              - { label: Frase de destaque, name: destaque, widget: text }
-              - { label: E-mail, name: email, widget: string, hint: "As mensagens do formulário vão para este e-mail." }
-              - { label: WhatsApp (só números, com 55 e DDD), name: whatsapp, widget: string, required: false, hint: "Ex.: 5551999998888" }
-              - { label: WhatsApp (como aparece no site), name: whatsapp_exibicao, widget: string, required: false, hint: "Ex.: (51) 99999-8888" }
-              - { label: Saudação do chat do WhatsApp, name: whatsapp_saudacao, widget: text, required: false, hint: "Primeira mensagem que aparece quando o cliente abre o chat no site." }
-              - { label: Mensagem inicial do WhatsApp, name: whatsapp_mensagem, widget: string, required: false, hint: "Texto que já aparece escrito quando o cliente clica no botão do WhatsApp." }
-              - { label: Link do LinkedIn, name: linkedin, widget: string, required: false, hint: "Ex.: https://www.linkedin.com/in/seu-perfil" }
-              - { label: Usuário do Instagram, name: instagram, widget: string, required: false, hint: "Ex.: betinabackes (sem @)" }
-
-          - label: Google (título e descrição da aba)
-            name: seo
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Título da aba, name: titulo, widget: string }
-              - { label: Descrição para o Google, name: descricao, widget: text }
-
+  # ---------------------------------------------------------
   - name: area-cliente
-    label: Área do cliente
+    label: "🔒 Área do cliente"
+    description: "Materiais que só clientes cadastrados conseguem ver e baixar. Arquivos de até 4 MB; para arquivos maiores, use um link (ex.: Google Drive)."
+    editor:
+      preview: false
     files:
       - name: materiais
-        label: Materiais exclusivos
+        label: "Materiais exclusivos"
         file: privado/materiais.json
         format: json
         fields:
           - label: Materiais
             name: lista
             widget: list
+            label_singular: material
             summary: "{{fields.titulo}}"
-            hint: "Só clientes com login conseguem ver e baixar estes materiais."
             fields:
               - { label: Título, name: titulo, widget: string }
               - { label: Descrição, name: descricao, widget: text, required: false }
-              - { label: Categoria, name: categoria, widget: string, required: false, hint: "Ex.: Checklists, Modelos, Guias" }
+              - { label: Categoria, name: categoria, widget: string, required: false, hint: "Ex.: Checklists, Modelos, Guias. Os clientes podem filtrar por categoria." }
               - { label: Data, name: data, widget: datetime, required: false, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD" }
               - label: Arquivo
                 name: arquivo
@@ -253,6 +276,21 @@ collections:
                 media_folder: /privado/arquivos
                 public_folder: /privado/arquivos
                 choose_url: false
-                hint: "PDF, Word, Excel etc. até 4 MB. Para arquivos maiores, use o campo Link."
-              - { label: Link externo (opcional), name: link, widget: string, required: false, hint: "Use para arquivos grandes (ex.: link do Google Drive). Só é usado se não houver arquivo." }
+                hint: "PDF, Word, Excel etc. até 4 MB."
+              - { label: Link externo, name: link, widget: string, required: false, hint: "Use no lugar do arquivo quando ele for maior que 4 MB." }
               - { label: Publicado, name: publicado, widget: boolean, default: true, hint: "Desmarque para esconder sem apagar." }
+
+  # ---------------------------------------------------------
+  - name: configuracoes
+    label: "⚙️ Google e compartilhamento"
+    description: "Como o site aparece no Google e na aba do navegador."
+    editor:
+      preview: false
+    files:
+      - name: seo
+        label: "Google e aba do navegador"
+        file: content/seo.json
+        format: json
+        fields:
+          - { label: Título da aba, name: titulo, widget: string, hint: "Aparece na aba do navegador e no resultado do Google." }
+          - { label: Descrição para o Google, name: descricao, widget: text, hint: "Até uns 160 caracteres. Aparece abaixo do título no Google." }

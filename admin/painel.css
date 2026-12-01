@@ -1,0 +1,109 @@
+/* =========================================================
+   Visual do painel (Decap CMS 3.18) com a identidade do site
+   ========================================================= */
+:root {
+  --bb: #7B1E2E; --bb-deep: #4E1420; --bb-tint: #F6ECEE; --bb-line: #EADFE0;
+  --bb-ink: #231416; --bb-muted: #6F5E60; --bb-bg: #F6F2F2;
+}
+body, button, input, textarea, select { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important; }
+body { background: var(--bb-bg) !important; color: var(--bb-ink); }
+
+/* ---------- Topo ---------- */
+[class*="-AppHeader-css"] { background: rgba(255,255,255,.92) !important; backdrop-filter: blur(12px); box-shadow: none !important; border-bottom: 1px solid var(--bb-line); }
+[class*="-AppHeaderContent"]::before {
+  content: "Painel do site"; display: flex; align-items: center; padding-left: 44px; margin-right: 24px;
+  height: 34px; align-self: center; margin-left: 16px; background: url(/favicon.svg) left center / 34px no-repeat; font-weight: 800; font-size: 15px; letter-spacing: -.01em; color: var(--bb-ink); white-space: nowrap;
+}
+[class*="-AppHeaderNavLink"], [class*="-AppHeaderButton"] { font-weight: 600 !important; border-radius: 10px !important; }
+[class*="-AppHeaderNavLink"]:hover { color: var(--bb) !important; background: var(--bb-tint) !important; }
+.header-link-active { color: var(--bb) !important; }
+.header-link-active span, .header-link-active svg { color: var(--bb) !important; fill: currentColor; }
+[class*="-AppHeaderSiteLink"] { font-weight: 600 !important; color: var(--bb) !important; background: var(--bb-tint); padding: 8px 14px !important; border-radius: 999px; }
+[class*="-AppHeaderSiteLink"]::before { content: "Ver o site  "; }
+
+/* ---------- Cartões, barra lateral e listas ---------- */
+[class*="-SidebarContainer-card"], [class*="-CollectionTopContainer-card"], [class*="-ListCard-card"],
+[class*="-MediaLibraryCard"], [class*="-StyledSplitPane-card"] {
+  border-radius: 18px !important; border: 1px solid var(--bb-line) !important; box-shadow: 0 1px 2px rgba(35,20,22,.04) !important;
+}
+[class*="-SidebarHeading"], [class*="-CollectionTopHeading"] { font-weight: 800 !important; letter-spacing: -.02em; color: var(--bb-ink) !important; }
+[class*="-CollectionTopDescription"] { color: var(--bb-muted) !important; line-height: 1.55 !important; max-width: 62ch; }
+[class*="-SidebarNavLink"] { font-weight: 600 !important; border-radius: 0 10px 10px 0; transition: background .2s, color .2s; }
+[class*="-SidebarNavLink"]:hover { color: var(--bb) !important; background: var(--bb-tint) !important; }
+.sidebar-active { color: var(--bb) !important; background: var(--bb-tint) !important; border-left-color: var(--bb) !important; }
+.sidebar-active svg { color: var(--bb) !important; }
+[class*="-ListCard-card"] { transition: border-color .2s, box-shadow .2s, transform .2s; }
+[class*="-ListCard-card"]:hover { border-color: color-mix(in srgb, var(--bb) 35%, #fff) !important; box-shadow: 0 10px 24px -16px rgba(78,20,32,.45) !important; transform: translateY(-1px); }
+[class*="-ListCardTitle"] { font-weight: 650 !important; color: var(--bb-ink) !important; }
+[class*="-ListCardTitle"]::after { content: "Editar"; float: right; font-size: 13px; font-weight: 700; color: var(--bb); opacity: 0; transition: opacity .2s; }
+[class*="-ListCard-card"]:hover [class*="-ListCardTitle"]::after { opacity: 1; }
+[class*="-SearchInput"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bb) 18%, transparent) !important; }
+
+/* ---------- Editor ---------- */
+[class*="-ToolbarContainer"] { box-shadow: none !important; border-bottom: 1px solid var(--bb-line) !important; }
+[class*="-PublishButton"], [class*="-PublishedButton"] { border-radius: 999px !important; font-weight: 700 !important; padding-left: 20px !important; }
+[class*="-PublishButton"] { background: var(--bb) !important; color: #fff !important; box-shadow: 0 6px 16px -8px rgba(78,20,32,.6); }
+[class*="-PublishButton"]:hover { background: var(--bb-deep) !important; }
+[class*="-ControlPaneContainer"] { background: #fff; }
+label[class*="-FieldLabel"] { border-radius: 8px 8px 0 0 !important; font-weight: 700 !important; letter-spacing: .02em; text-transform: none !important; font-size: 12.5px !important; padding: 5px 12px !important; }
+[class*="-ControlContainer"] input, [class*="-ControlContainer"] textarea, [class*="-ControlContainer"] select,
+[class*="-ControlContainer"] [class*="-TextControl"] { border-radius: 0 12px 12px 12px !important; transition: border-color .2s, box-shadow .2s; }
+[class*="-ControlContainer"]:focus-within label[class*="-FieldLabel"] { background: var(--bb) !important; color: #fff !important; }
+label[class*="-FieldLabel"] { background: #EFE9EA !important; color: var(--bb-muted) !important; }
+[class*="-ControlContainer"]:focus-within label[class*="-FieldLabel"] { background: var(--bb) !important; color: #fff !important; }
+[class*="-ControlContainer"]:focus-within input, [class*="-ControlContainer"]:focus-within textarea { border-color: var(--bb) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bb) 14%, transparent) !important; }
+[class*="-ControlHint"] { color: var(--bb-muted) !important; font-size: 12.5px !important; line-height: 1.5 !important; }
+[class*="-FileWidgetButton"], [class*="-AddButton"] { background: var(--bb-tint) !important; color: var(--bb) !important; border-radius: 999px !important; font-weight: 700 !important; }
+[class*="-FileWidgetButton"]:hover, [class*="-AddButton"]:hover { background: color-mix(in srgb, var(--bb) 16%, #fff) !important; }
+[class*="-TopBar-StyledListItemTopBar"] { border-radius: 10px 10px 0 0 !important; }
+[class*="-ListItem-listControlItem"] { border-radius: 12px !important; }
+[class*="-ExpandButtonContainer"] { font-weight: 600; }
+input[type="checkbox"] { accent-color: var(--bb); }
+
+/* Toggle (sim/não) */
+[class*="-ToggleBackground"] { transition: background .2s; }
+[class*="-Toggle"][aria-checked="true"] [class*="-ToggleBackground"] { background: var(--bb) !important; }
+
+/* ---------- Tela de login ---------- */
+[class*="-AuthenticationPage"], [class*="-StyledAuthenticationPage"] { background: linear-gradient(150deg, #7B1E2E, #4E1420) !important; }
+[class*="-PageLogoIcon"], [class*="-CustomLogoIcon"] { position: relative; width: 96px !important; height: 96px !important; background: url(/favicon.svg) center / contain no-repeat !important; border-radius: 26px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.45); }
+[class*="-PageLogoIcon"] > *, [class*="-CustomLogoIcon"] > * { opacity: 0 !important; }
+[class*="-PageLogoIcon"]::after, [class*="-CustomLogoIcon"]::after { content: "Painel do site · Betina Backes"; position: absolute; left: 50%; top: 116px; transform: translateX(-50%); white-space: nowrap; color: #fff; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+[class*="-LoginButton"] { border-radius: 999px !important; background: #fff !important; color: var(--bb) !important; font-weight: 800 !important; box-shadow: 0 10px 30px -10px rgba(0,0,0,.4) !important; }
+
+/* ---------- Botão e guia de ajuda ---------- */
+.bb-ajuda-btn {
+  position: fixed; left: 20px; bottom: 20px; z-index: 300; display: flex; align-items: center; gap: 8px;
+  height: 46px; padding: 0 18px 0 8px; border: 0; border-radius: 999px; background: var(--bb); color: #fff;
+  font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 10px 26px -10px rgba(78,20,32,.7);
+}
+.bb-ajuda-btn span { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; font-weight: 800; }
+.bb-ajuda-btn:hover { background: var(--bb-deep); }
+/* No editor, o botão de ajuda fica só com o "?" para não cobrir os campos */
+body.bb-editor .bb-ajuda-btn { width: 46px; padding: 0; justify-content: center; font-size: 0; left: 14px; bottom: 14px; opacity: .85; }
+body.bb-editor .bb-ajuda-btn span { font-size: 15px; background: none; }
+body.bb-editor .bb-ajuda-btn:hover { opacity: 1; }
+.bb-ajuda {
+  position: fixed; left: 20px; bottom: 78px; z-index: 300; width: 380px; max-width: calc(100vw - 40px); max-height: calc(100vh - 110px); overflow-y: auto;
+  background: #fff; border-radius: 22px; padding: 22px 24px 24px; box-shadow: 0 30px 70px -20px rgba(35,20,22,.45), 0 0 0 1px rgba(35,20,22,.06);
+  opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .3s, visibility .3s; color: var(--bb-ink);
+}
+.bb-ajuda.aberta { opacity: 1; visibility: visible; transform: none; }
+.bb-ajuda header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.bb-ajuda-marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; color: var(--bb-muted); }
+.bb-ajuda-marca b { width: 30px; height: 30px; border-radius: 9px; background: var(--bb); color: #fff; display: grid; place-items: center; font-size: 11px; }
+.bb-fechar { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--bb-tint); font-size: 22px; line-height: 1; cursor: pointer; color: var(--bb-ink); }
+.bb-ajuda h2 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 14px; }
+.bb-ajuda h3 { font-size: 14px; font-weight: 800; margin: 20px 0 8px; }
+.bb-passos { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.bb-passos li { counter-increment: p; position: relative; padding: 0 0 14px 42px; }
+.bb-passos li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 9px; background: var(--bb-tint); color: var(--bb); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.bb-passos b { display: block; font-size: 14px; }
+.bb-passos span, .bb-dicas li { font-size: 13px; line-height: 1.55; color: var(--bb-muted); }
+.bb-dicas { margin: 0; padding-left: 18px; }
+.bb-dicas li + li { margin-top: 6px; }
+.bb-dicas b { color: var(--bb-ink); }
+.bb-kbd { display: inline-block; padding: 0 6px; border-radius: 5px; background: var(--bb-tint); color: var(--bb); font-weight: 700; }
+.bb-aviso { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #FBF3E2; color: #6B4E12; font-size: 12.5px; line-height: 1.5; }
+.bb-ver-site { display: block; margin-top: 16px; text-align: center; padding: 11px; border-radius: 999px; background: var(--bb); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
+.bb-ver-site:hover { background: var(--bb-deep); }

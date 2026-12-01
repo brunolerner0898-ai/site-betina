@@ -1,0 +1,30 @@
+{
+  "titulo": "Perguntas frequentes",
+  "destaque": "Não encontrou sua dúvida? Fale comigo pelo WhatsApp ou pelo formulário.",
+  "perguntas": [
+    {
+      "pergunta": "Você atende fora de Porto Alegre?",
+      "resposta": "Sim. Presencialmente, atendo em Porto Alegre. Para outras cidades, o atendimento é online, por videochamada, e-mail e WhatsApp."
+    },
+    {
+      "pergunta": "Como funciona o orçamento?",
+      "resposta": "Cada projeto é diferente. Depois da conversa inicial e do diagnóstico, envio uma proposta com escopo, prazos e valor definidos. Você só decide depois de saber exatamente o que será feito."
+    },
+    {
+      "pergunta": "Quanto tempo leva um projeto?",
+      "resposta": "Depende do trabalho. Uma revisão de rótulo é mais rápida; um Manual de Boas Práticas ou o desenvolvimento de um produto novo leva mais tempo. O prazo fica definido na proposta."
+    },
+    {
+      "pergunta": "Atende pequenos produtores e quem está começando?",
+      "resposta": "Sim. Atendo desde quem está tirando o primeiro produto do papel até indústrias que já estão em funcionamento."
+    },
+    {
+      "pergunta": "Minha empresa precisa de Manual de Boas Práticas?",
+      "resposta": "Na maioria dos casos, sim: quem produz ou manipula alimentos precisa seguir as Boas Práticas e ter a documentação exigida pela vigilância sanitária. No diagnóstico eu avalio o seu caso e indico o que é obrigatório."
+    },
+    {
+      "pergunta": "A área do cliente é paga?",
+      "resposta": "Não. O cadastro é gratuito e dá acesso aos materiais exclusivos, como checklists e guias."
+    }
+  ]
+}

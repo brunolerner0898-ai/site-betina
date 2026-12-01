@@ -1,0 +1,15 @@
+/* Estilo da área de prévia ao vivo (dentro do painel) */
+html, body { margin: 0; height: 100%; background: #EFE8E9; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+body > div, body > div > div, .frame-content { height: 100%; }
+.bb-previa { height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; }
+.bb-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 72px 12px 16px; background: #fff; border-bottom: 1px solid #EADFE0; }
+.bb-ao-vivo { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #231416; }
+.bb-ao-vivo i { width: 8px; height: 8px; border-radius: 50%; background: #1FAF55; box-shadow: 0 0 0 3px rgba(31,175,85,.2); }
+.bb-modos { display: flex; gap: 4px; padding: 4px; background: #F4ECED; border-radius: 999px; }
+.bb-modos button { font: inherit; font-size: 12.5px; font-weight: 600; color: #6F5E60; background: none; border: 0; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.bb-modos button.ativo { background: #fff; color: #7B1E2E; box-shadow: 0 1px 3px rgba(35,20,22,.12); }
+.bb-palco { flex: 1; position: relative; overflow: hidden; }
+.bb-palco iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
+.bb-palco.celular { display: flex; justify-content: center; align-items: flex-start; padding-top: 12px; }
+.bb-palco.celular iframe { position: static; border-radius: 28px; box-shadow: 0 0 0 10px #231416, 0 30px 60px -20px rgba(35,20,22,.5); margin-top: 10px; }
+.bb-dica { margin: 0; padding: 8px 16px; font-size: 12px; color: #6F5E60; background: #fff; border-top: 1px solid #EADFE0; text-align: center; }

@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
 <script src="tema.js"></script>
+<script src="conteudo.js"></script>
 <style>
   :root{
     --paper:#FBF8F8; --white:#fff; --ink:#2B1619; --muted:color-mix(in srgb,var(--ink) 66%,var(--paper));
@@ -511,7 +512,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 /* ---------- Visual: nome e cores do site ---------- */
-const SITE = fetch('content/site.json').then(r => r.json()).catch(() => null);
+const SITE = window.CONTEUDO.catch(() => null);
 SITE.then(d => {
   if (!d) return;
   const n = `${d.hero.nome} ${d.hero.sobrenome}`.trim();

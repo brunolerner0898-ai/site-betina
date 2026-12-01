@@ -22,7 +22,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<script>/* Prévia ao vivo do painel: usa os dados que estão sendo editados */
+try { if (/[?&]preview/.test(location.search) && window.top.__bbPreview) { window.TEMA_EMBUTIDO = window.top.__bbPreview.aparencia; window.CONTEUDO_EMBUTIDO = window.top.__bbPreview.conteudo; window.MODO_PREVIA = true; document.documentElement.classList.add('previa'); history.scrollRestoration = 'manual'; } } catch (e) {}
+</script>
 <script src="tema.js"></script>
+<script src="conteudo.js"></script>
 <style>
 /* =========================================================
    TOKENS
@@ -449,6 +453,11 @@ body.menu-open .wa{opacity:0;visibility:hidden}
   .channels a{flex-direction:column;gap:2px}
   .channels small{text-align:left}
 }
+/* Dentro da prévia do painel */
+.previa{scroll-behavior:auto}
+.previa .reveal{opacity:1;transform:none;transition:none}
+.previa .wa{display:none!important}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -738,7 +747,7 @@ body.menu-open .wa{opacity:0;visibility:hidden}
 
 <script>
 /* =========================================================
-   Todo o conteúdo vem de content/site.json.
+   Todo o conteúdo vem dos arquivos em content/ (veja conteudo.js).
    A Betina edita esse arquivo pelo painel em /admin.
    ========================================================= */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -747,7 +756,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const setText = (id, v) => { $(id).textContent = v ?? ''; };
 
 Promise.all([
-  fetch('content/site.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  window.CONTEUDO,
   window.TEMA
 ]).then(([dados, tema]) => render(dados, tema))
   .catch(() => {
@@ -883,7 +892,9 @@ function startEffects() {
   }), {threshold: .3});
   document.querySelectorAll('.reveal, [data-count]').forEach(el => io.observe(el));
 
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  /* Rola até a seção do endereço (#...) sem mexer em janelas de fora (ex.: prévia do painel) */
+  const alvo = location.hash && document.getElementById(location.hash.slice(1));
+  if (alvo) window.scrollTo(0, alvo.getBoundingClientRect().top + scrollY - 80);
 }
 function countUp(el) {
   const end = +el.dataset.count;

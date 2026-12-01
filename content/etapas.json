@@ -1,0 +1,66 @@
+{
+  "titulo": "Do campo à prateleira",
+  "destaque": "Atuo em todas as etapas da produção de um alimento. Clique em uma etapa para ver o que faço nela.",
+  "lista": [
+    {
+      "titulo": "Matéria-prima",
+      "descricao": "Tudo começa na escolha certa do que entra na fábrica. Um ingrediente fora do padrão compromete o produto inteiro.",
+      "itens": [
+        "Especificação técnica de ingredientes",
+        "Qualificação e auditoria de fornecedores",
+        "Critérios de recebimento e inspeção",
+        "Rastreabilidade de lotes"
+      ]
+    },
+    {
+      "titulo": "Formulação",
+      "descricao": "É onde a receita vira ciência: equilibrar sabor, textura, custo, valor nutricional e vida útil.",
+      "itens": [
+        "Desenvolvimento e ajuste de receitas",
+        "Substituição de ingredientes e redução de açúcar, sal e gordura",
+        "Testes de bancada e análise sensorial",
+        "Cálculo de custo por unidade"
+      ]
+    },
+    {
+      "titulo": "Processamento",
+      "descricao": "Transformar a receita em produção em escala, com repetibilidade e eficiência.",
+      "itens": [
+        "Definição de parâmetros de processo (tempo, temperatura, pressão)",
+        "Dimensionamento de tratamentos térmicos",
+        "Fluxogramas e layout de produção",
+        "Redução de perdas e desperdícios"
+      ]
+    },
+    {
+      "titulo": "Qualidade",
+      "descricao": "Garantir que cada lote saia igual ao anterior e seguro para consumo.",
+      "itens": [
+        "Plano APPCC e pontos críticos de controle",
+        "Análises físico-químicas e microbiológicas",
+        "Tratamento de não conformidades",
+        "Indicadores e melhoria contínua"
+      ]
+    },
+    {
+      "titulo": "Embalagem",
+      "descricao": "A embalagem protege o alimento e conversa com o consumidor. Os dois lados precisam estar certos.",
+      "itens": [
+        "Escolha do material conforme o produto",
+        "Rotulagem nutricional e de alergênicos",
+        "Rotulagem frontal conforme a ANVISA",
+        "Revisão final de arte e informações"
+      ]
+    },
+    {
+      "titulo": "Prateleira",
+      "descricao": "O trabalho continua depois que o produto sai da fábrica.",
+      "itens": [
+        "Estudos de vida de prateleira",
+        "Orientação de armazenamento e transporte",
+        "Atendimento a reclamações e recolhimentos",
+        "Preparação para fiscalizações"
+      ]
+    }
+  ]
+}

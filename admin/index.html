@@ -5,9 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Painel · Betina Backes</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/painel.css">
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- Botão e guia de ajuda -->
+  <button class="bb-ajuda-btn" id="bbAjudaBtn" type="button" aria-expanded="false" aria-controls="bbAjuda">
+    <span aria-hidden="true">?</span> Ajuda
+  </button>
+  <aside class="bb-ajuda" id="bbAjuda" aria-hidden="true" aria-labelledby="bbAjudaTitulo">
+    <header>
+      <div class="bb-ajuda-marca"><b>BB</b><span>Painel do site</span></div>
+      <button type="button" class="bb-fechar" id="bbAjudaFechar" aria-label="Fechar ajuda">&times;</button>
+    </header>
+    <h2 id="bbAjudaTitulo">Como usar o painel</h2>
+    <ol class="bb-passos">
+      <li><b>Escolha o que editar</b><span>No menu da esquerda: Página inicial (textos), Contato e WhatsApp, Aparência, Área do cliente ou Google.</span></li>
+      <li><b>Edite e acompanhe a prévia</b><span>Ao abrir uma seção, o site aparece ao lado e muda enquanto você digita. Use <em>Computador</em> e <em>Celular</em> para ver os dois tamanhos.</span></li>
+      <li><b>Publique</b><span>Clique em <em>Publicar</em> e depois em <em>Publicar agora</em>. O site atualiza em cerca de 1 minuto.</span></li>
+    </ol>
+    <h3>Atalhos</h3>
+    <ul class="bb-dicas">
+      <li><b>Trocar a foto:</b> Página inicial → 2. Sobre → Foto.</li>
+      <li><b>Voltar ao visual original:</b> Aparência → Estilo do site → <em>Padrão (bordô e dourado)</em> → Publicar.</li>
+      <li><b>Esconder uma seção:</b> Aparência → Seções que aparecem no site.</li>
+      <li><b>Novo material para clientes:</b> Área do cliente → Materiais exclusivos → Adicionar material.</li>
+      <li><b>Itens de lista</b> (serviços, perguntas, etapas): arraste pelo ícone <span class="bb-kbd">═</span> para mudar a ordem.</li>
+    </ul>
+    <div class="bb-aviso"><b>Economize publicações.</b> Cada publicação usa créditos do plano grátis (cerca de 20 por mês). Faça várias mudanças e publique de uma vez.</div>
+    <a class="bb-ver-site" href="/" target="_blank" rel="noopener">Abrir o site em outra aba</a>
+  </aside>
+
+  <script>
+    /* Ajuda: abre sozinha no primeiro acesso */
+    (function () {
+      var btn = document.getElementById('bbAjudaBtn'), box = document.getElementById('bbAjuda');
+      function abrir(sim) {
+        box.classList.toggle('aberta', sim); box.setAttribute('aria-hidden', !sim); btn.setAttribute('aria-expanded', sim);
+        try { localStorage.setItem('bb_ajuda_vista', '1'); } catch (e) {}
+      }
+      btn.onclick = function () { abrir(!box.classList.contains('aberta')); };
+      document.getElementById('bbAjudaFechar').onclick = function () { abrir(false); btn.focus(); };
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('aberta')) abrir(false); });
+      var vista = false; try { vista = localStorage.getItem('bb_ajuda_vista'); } catch (e) {}
+      if (!vista) setTimeout(function () { abrir(true); }, 1500);
+      /* Marca quando está no editor (para o botão de ajuda ficar compacto) */
+      function rota() { document.body.classList.toggle('bb-editor', /\/entries\/|\/new/.test(location.hash)); }
+      window.addEventListener('hashchange', rota); rota();
+    })();
+  </script>
+
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <!-- Versão fixa do Decap CMS, para nenhuma atualização mudar o painel sem aviso -->
+  <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+  <script src="/admin/painel.js"></script>
 </body>
 </html>

@@ -1,0 +1,54 @@
+{
+  "titulo": "Como posso ajudar",
+  "destaque": "Atendo indústrias de todos os portes, cozinhas industriais e quem está tirando um produto do papel.",
+  "botao": "Conversar sobre meu projeto",
+  "lista": [
+    {
+      "titulo": "Desenvolvimento de novos produtos",
+      "descricao": "Da ideia ao lote-piloto: formulação, testes em bancada, ajuste de sabor e textura, cálculo de custo e escalonamento para a produção.",
+      "tags": [
+        "Formulação",
+        "Lote-piloto",
+        "Análise sensorial",
+        "Custos"
+      ]
+    },
+    {
+      "titulo": "Boas Práticas e APPCC",
+      "descricao": "Elaboração do Manual de Boas Práticas, POPs e plano APPCC, com treinamento da equipe para que os procedimentos sejam seguidos na rotina.",
+      "tags": [
+        "Manual de BPF",
+        "POPs",
+        "APPCC",
+        "Treinamentos"
+      ]
+    },
+    {
+      "titulo": "Rotulagem nutricional",
+      "descricao": "Tabela nutricional, lista de ingredientes, alergênicos e rotulagem frontal conforme as normas da ANVISA, com revisão completa da embalagem.",
+      "tags": [
+        "Tabela nutricional",
+        "Alergênicos",
+        "Rotulagem frontal"
+      ]
+    },
+    {
+      "titulo": "Controle de qualidade",
+      "descricao": "Definição de especificações, planos de amostragem, análises físico-químicas e microbiológicas e acompanhamento de indicadores.",
+      "tags": [
+        "Especificações",
+        "Microbiologia",
+        "Indicadores"
+      ]
+    },
+    {
+      "titulo": "Regularização e consultoria",
+      "descricao": "Orientação para registro de produtos e estabelecimentos junto aos órgãos competentes e preparação para auditorias e fiscalizações.",
+      "tags": [
+        "ANVISA",
+        "MAPA",
+        "Auditorias"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "titulo": "Como funciona",
+  "destaque": "Um processo simples e transparente, do primeiro contato ao resultado.",
+  "passos": [
+    {
+      "titulo": "Conversa inicial",
+      "descricao": "Você me conta sobre o seu produto, a sua estrutura e o que precisa resolver."
+    },
+    {
+      "titulo": "Diagnóstico",
+      "descricao": "Analiso a produção, presencialmente ou por videochamada, e levanto o que precisa ser feito."
+    },
+    {
+      "titulo": "Proposta",
+      "descricao": "Você recebe um plano com escopo, prazos e valor definidos antes de começarmos."
+    },
+    {
+      "titulo": "Execução e acompanhamento",
+      "descricao": "Coloco o plano em prática junto com a sua equipe e acompanho até o resultado."
+    }
+  ]
+}

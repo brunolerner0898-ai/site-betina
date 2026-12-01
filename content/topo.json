@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "local": "Porto Alegre, RS · presencial e online",
+    "nome": "Betina",
+    "sobrenome": "Backes",
+    "titulo": "Seu produto seguro, dentro da lei",
+    "titulo_destaque": "e pronto para a prateleira.",
+    "texto": "Sou Betina Backes, engenheira de alimentos formada pela UFRGS. Ajudo indústrias e produtores a desenvolver produtos, organizar a produção e cumprir as exigências sanitárias.",
+    "botao_principal": "Solicitar orçamento",
+    "botao_secundario": "Como funciona"
+  },
+  "cartao": {
+    "cargo": "Engenheira de Alimentos",
+    "especialidades": [
+      "Boas Práticas",
+      "APPCC",
+      "Rotulagem",
+      "Novos produtos",
+      "Gestão da produção"
+    ],
+    "atendimento": "Porto Alegre e online",
+    "formato": "Presencial ou por videochamada",
+    "formacao": "Formada pela UFRGS",
+    "formacao_detalhe": "Engenharia de Alimentos",
+    "atual_titulo": "Hoje",
+    "atual_texto": "Responsável por gerenciar toda a produção da fábrica da Bella Gula"
+  }
+}

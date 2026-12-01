@@ -20,7 +20,8 @@ Depois de pronto:
 | `privacidade.html` | Política de Privacidade (LGPD) |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícone do site na aba do navegador e no celular |
 | `og.jpg` | Imagem que aparece quando o link é compartilhado no WhatsApp |
-| `content/site.json` | Todos os textos do site (editados pelo painel) |
+| `content/*.json` | Os textos do site, um arquivo por seção (topo, sobre, serviços...), editados pelo painel |
+| `conteudo.js` | Junta os arquivos de texto e entrega para as páginas |
 | `content/aparencia.json` | Cores, fontes, cantos e seções visíveis (editados pelo painel) |
 | `tema.js` | Aplica a aparência em todas as páginas |
 | `privado/materiais.json` | Lista de materiais exclusivos (editada pelo painel) |
@@ -28,7 +29,7 @@ Depois de pronto:
 | `netlify/functions/materiais.js` | Código no servidor que confere o login antes de entregar os materiais |
 | `netlify.toml` | Configuração do Netlify (bloqueia a pasta `privado`) |
 | `emails/` | Modelos dos e-mails em português (confirmação, nova senha, convite) |
-| `admin/` | Painel de administrador |
+| `admin/` | Painel de administrador (configuração, visual, prévia ao vivo e ajuda) |
 | `images/uploads/` | Fotos enviadas pelo painel |
 
 ---
@@ -149,23 +150,20 @@ No Netlify, na aba **Identity** do projeto, aparecem todos os usuários. Lá dá
 
 ## Como editar o site (para a Betina)
 
-Acesse `https://betinabackes.netlify.app/admin` e entre com seu e-mail e senha. Em **Site** há duas partes:
+Acesse `https://betinabackes.netlify.app/admin` e entre com seu e-mail e senha. No canto inferior esquerdo há o botão **Ajuda**, com um guia rápido.
 
-**Aparência (cores, fontes e seções)**
-- **Estilo do site:** escolha um estilo pronto:
-  - **Padrão (bordô e dourado)**: o visual original. **Para voltar tudo ao normal, escolha este e publique**
-  - **Azul profissional**, **Verde natural** ou **Grafite elegante**: combinações já testadas
-  - **Personalizado**: usa as cores, fontes e cantos que você escolher no bloco "Personalizado"
-- **Seções:** ligar ou desligar Sobre, Etapas, Serviços, Como funciona, Simulador, Trajetória e Perguntas frequentes (o menu se ajusta sozinho)
-- **Chat do WhatsApp:** mostrar ou esconder
+O menu da esquerda tem:
+- **📝 Página inicial:** os textos, seção por seção, na ordem do site (1. Topo, 2. Sobre com a foto, 3. Etapas, 4. Serviços, 5. Como funciona, 6. Simulador, 7. Trajetória, 8. Perguntas frequentes)
+- **📞 Contato e WhatsApp:** e-mail, número do WhatsApp, saudação do chat e redes sociais
+- **🎨 Aparência:** estilo do site (Padrão, Azul, Verde, Grafite ou Personalizado) e quais seções aparecem
+- **🔒 Área do cliente:** materiais exclusivos
+- **⚙️ Google e compartilhamento:** título da aba e descrição para o Google
 
-**Conteúdo do site**
-Todos os textos: topo, cartão, sobre (com a foto), etapas, serviços, como funciona, simulador, trajetória, perguntas frequentes, contato e Google.
+**Prévia ao vivo:** ao abrir qualquer seção, o site aparece à direita e muda enquanto você digita. Use os botões **Computador** e **Celular** para ver os dois tamanhos.
 
-**Área do cliente → Materiais exclusivos**
-Publicar e esconder materiais para os clientes.
+**Para publicar:** clique em **Publicar** e depois em **Publicar agora**. O site atualiza em cerca de 1 minuto.
 
-Depois de editar, clique em **Publicar** e em **Publicar agora**. O site atualiza em cerca de 1 minuto. No topo do painel há um link para **ver o site**.
+**Para voltar ao visual original:** Aparência → Estilo do site → **Padrão (bordô e dourado)** → Publicar.
 
 **Dica:** cada publicação gasta créditos do Netlify. Faça várias alterações e publique tudo de uma vez.
 

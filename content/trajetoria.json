@@ -1,0 +1,18 @@
+{
+  "titulo": "Trajetória",
+  "destaque": "Formação e experiências que moldaram meu jeito de trabalhar.",
+  "lista": [
+    {
+      "periodo": "Atual",
+      "cargo": "Encarregada da Produção",
+      "local": "Bella Gula",
+      "descricao": "Responsável por gerenciar toda a produção da fábrica com excelência: coordenação da equipe, planejamento, cumprimento das Boas Práticas e padrão de qualidade em cada lote."
+    },
+    {
+      "periodo": "Formação",
+      "cargo": "Engenharia de Alimentos",
+      "local": "Universidade Federal do Rio Grande do Sul (UFRGS)",
+      "descricao": "Formação em operações unitárias, microbiologia, química e tecnologia de alimentos."
+    }
+  ]
+}
