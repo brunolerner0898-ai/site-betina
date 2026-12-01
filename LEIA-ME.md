@@ -91,12 +91,14 @@ Em **Identity → Emails**, edite cada modelo e preencha o **Path to template**:
 
 ## Passo 7: Receber as mensagens do formulário
 
-O formulário de contato usa o **Netlify Forms**, que é grátis e não gasta créditos.
+O site tem dois formulários, ambos pelo **Netlify Forms** (grátis, não gasta créditos):
+- **contato**: o formulário "Fale comigo" da página principal
+- **solicitacao**: os pedidos de serviço feitos pelos clientes dentro da área do cliente
 
 1. No Netlify, abra o projeto, use **Find a setting** e procure **Forms**
 2. Se aparecer **Enable form detection** (ativar detecção de formulários), clique
 3. **Importante:** depois de ativar, faça um novo envio dos arquivos no GitHub (ou, no Netlify, **Deploys → Trigger deploy**). O Netlify só reconhece o formulário num deploy feito depois de ativar
-4. Em **Forms → Form notifications** (notificações), adicione uma notificação por **e-mail** com o e-mail da Betina
+4. Em **Forms → Form notifications** (notificações), adicione uma notificação por **e-mail** com o e-mail da Betina. Escolha **Any form** (qualquer formulário) para receber os dois tipos
 
 **Teste:** envie uma mensagem pelo site. Ela deve aparecer em **Forms** no Netlify e chegar no e-mail da Betina.
 
@@ -116,7 +118,13 @@ Para testar, mande o link do site para você mesmo no WhatsApp. Deve aparecer um
 4. Já cai logado na área do cliente, com os materiais para baixar
 5. Se esquecer a senha, usa **Esqueci minha senha** e recebe um link por e-mail
 
-O cliente também pode trocar a senha e sair da conta. Quem não está logado não consegue ver a lista nem baixar os arquivos.
+Dentro da área do cliente ele encontra:
+- **Início:** boas-vindas, atalhos, materiais recentes e como funciona um projeto
+- **Serviços:** todos os serviços do site, cada um com o botão **Solicitar este serviço**. O pedido chega para a Betina com nome, e-mail, empresa, WhatsApp e a descrição do projeto
+- **Materiais:** busca e download dos materiais exclusivos
+- **Minha conta:** editar o nome, trocar a senha e pedir a exclusão da conta
+
+Os serviços que aparecem na área do cliente são os mesmos cadastrados no painel, em **Site → Serviços**. Quem não está logado não consegue ver a lista nem baixar os arquivos.
 
 ## Como publicar materiais (para a Betina)
 

@@ -14,7 +14,7 @@
 <style>
   :root{
     --paper:#FBF8F8; --white:#fff; --ink:#2B1619; --muted:#6E585B;
-    --primary:#7B1E2E; --accent:#D4A24C; --line:#E2D3D4;
+    --primary:#7B1E2E; --primary-deep:#4E1420; --accent:#D4A24C; --line:#E2D3D4;
     --error:#B3261E; --error-bg:#FBE0DC; --ok-bg:#DCEEDF;
     --radius-s:10px; --radius-l:24px;
     --font:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
@@ -107,7 +107,7 @@
   .mat .btn{padding:11px 20px;font-size:.92rem;white-space:nowrap}
   .empty{padding:50px 0;text-align:center;color:var(--muted)}
 
-  .panel{background:var(--white);border:1.5px solid var(--line);border-radius:var(--radius-l);padding:28px;margin-bottom:30px;max-width:520px}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:28px;margin-bottom:30px;max-width:520px}
   .panel h2{font-size:1.3rem;font-weight:750;letter-spacing:-.02em;margin-bottom:14px}
   .panel .btns{display:flex;gap:10px}
   .panel .btn-primary{width:auto}
@@ -115,6 +115,114 @@
   .loading{text-align:center;color:var(--muted);padding:80px 0}
 
   footer{border-top:1px solid var(--line);padding:24px 0;font-size:.88rem;color:var(--muted)}
+
+  /* ===== Portal do cliente ===== */
+  main:has(#vArea:not([hidden])){padding-top:36px}
+  .portal{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+  .portal>*{min-width:0}
+  .side{position:sticky;top:96px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:18px;display:flex;flex-direction:column;gap:14px}
+  .me{display:flex;align-items:center;gap:12px;padding:6px 6px 16px;border-bottom:1px solid var(--line)}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(150deg,var(--primary),var(--primary-deep));color:#fff;display:grid;place-items:center;font-weight:750;flex-shrink:0}
+  .me-txt{min-width:0}
+  .me-txt b{display:block;font-size:.95rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me-txt small{display:block;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side-nav{display:flex;flex-direction:column;gap:2px}
+  .side-nav button{display:flex;align-items:center;gap:12px;width:100%;font:inherit;font-size:.95rem;font-weight:600;color:var(--muted);background:none;border:0;border-radius:12px;padding:11px 12px;cursor:pointer;text-align:left;transition:background .2s,color .2s}
+  .side-nav button svg{width:20px;height:20px;flex-shrink:0}
+  .side-nav button:hover{background:#F7F1F2;color:var(--ink)}
+  .side-nav button[aria-current="page"]{background:#F4ECED;color:var(--primary)}
+  .side-foot{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:2px}
+  .side-link{font:inherit;font-size:.88rem;font-weight:600;color:var(--muted);background:none;border:0;text-align:left;padding:8px 12px;border-radius:10px;cursor:pointer;text-decoration:none}
+  .side-link:hover{background:#F7F1F2;color:var(--ink)}
+
+  .content{min-width:0}
+  .welcome{background:linear-gradient(140deg,var(--primary),var(--primary-deep));color:#fff;border-radius:var(--radius-l);padding:40px;position:relative;overflow:hidden}
+  .welcome::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(255,255,255,.1);right:-120px;top:-170px}
+  .welcome h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:8px;position:relative}
+  .welcome p{color:#EBD2D6;font-size:1.05rem;margin-bottom:26px;position:relative}
+  .welcome .btns{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+  .btn-light{background:#fff;color:var(--primary);border-color:#fff}
+  .btn-light:hover{background:#F7ECEE}
+  .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  .btn-outline-light:hover{background:rgba(255,255,255,.1)}
+
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 40px}
+  .quick-card{font:inherit;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:22px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+  .quick-card:hover{border-color:#DCC8CB;box-shadow:0 10px 24px -14px rgba(35,20,22,.25);transform:translateY(-1px)}
+  .qi{width:40px;height:40px;border-radius:12px;background:#F4ECED;color:var(--primary);display:grid;place-items:center;margin-bottom:10px}
+  .qi svg{width:20px;height:20px}
+  .quick-card b{font-size:1.02rem}
+  .quick-card small{color:var(--muted);font-size:.88rem;line-height:1.4}
+
+  .block{margin-bottom:40px}
+  .block-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .block-head h2,.panel-head h1{font-size:1.3rem;font-weight:750;letter-spacing:-.02em}
+  .panel-head{margin-bottom:24px}
+  .panel-head h1{font-size:clamp(1.8rem,3.5vw,2.4rem);letter-spacing:-.04em;line-height:1.1;font-weight:800;margin-bottom:6px}
+  .panel-head p,.muted{color:var(--muted)}
+  .muted a{color:var(--primary)}
+
+  .mini-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:p}
+  .mini-steps li{counter-increment:p;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .mini-steps li::before{content:counter(p, decimal-leading-zero);display:block;color:var(--primary);font-weight:800;font-size:.85rem;margin-bottom:8px}
+  .mini-steps b{display:block;font-size:.95rem;margin-bottom:4px}
+  .mini-steps span{color:var(--muted);font-size:.85rem;line-height:1.45;display:block}
+
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .svc{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:26px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s}
+  .svc:hover{border-color:#DCC8CB;box-shadow:0 10px 24px -16px rgba(35,20,22,.25)}
+  .svc h3{font-size:1.12rem;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+  .svc p{color:var(--muted);font-size:.94rem;flex:1}
+  .svc .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .svc .tag{font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;background:#F4ECED;color:var(--primary-deep)}
+  .svc .btn{align-self:flex-start;margin-top:6px;padding:10px 18px;font-size:.92rem}
+  .help-card{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:#F4ECED;border-radius:var(--radius-l);padding:22px 26px}
+  .help-card p{color:var(--muted);font-size:.93rem}
+
+  .acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .acc-grid .panel{max-width:none;margin:0}
+  .acc-grid .panel.wide{grid-column:1 / -1}
+  .acc-grid .btn-primary{width:auto}
+  .field input:disabled{opacity:.7;cursor:not-allowed}
+
+  /* Janela de solicitação */
+  dialog.req{margin:auto;border:0;border-radius:var(--radius-l);padding:0;width:min(620px,calc(100% - 32px));max-height:calc(100% - 32px);box-shadow:0 40px 80px -20px rgba(35,20,22,.45);color:var(--ink)}
+  dialog.req::backdrop{background:rgba(35,20,22,.45);backdrop-filter:blur(3px)}
+  dialog.req form{padding:30px}
+  .req-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .req-head h2{font-size:1.45rem;font-weight:800;letter-spacing:-.03em}
+  .close{font:inherit;font-size:1.6rem;line-height:1;width:40px;height:40px;border-radius:50%;border:0;background:#F4ECED;color:var(--ink);cursor:pointer}
+  .close:hover{background:#EADADD}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field select,.field textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--paper);color:var(--ink)}
+  .field textarea{min-height:120px;resize:vertical}
+  .field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(123,30,46,.1)}
+  .field.invalid textarea{border-color:var(--error)}
+  .opt{font-weight:400;color:var(--muted);font-size:.85rem}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .req-done{text-align:center;padding:20px 0 6px}
+  .done-icon{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:#2F5D3A;display:grid;place-items:center;margin:0 auto 16px}
+  .done-icon svg{width:30px;height:30px}
+  .req-done h3{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .req-done p{color:var(--muted);margin-bottom:22px}
+
+  @media (max-width:980px){
+    .portal{grid-template-columns:minmax(0,1fr);gap:20px}
+    .side{position:static;padding:10px}
+    .me{display:none}
+    .side-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+    .side-nav::-webkit-scrollbar{display:none}
+    .side-nav button{width:auto;white-space:nowrap;padding:9px 14px}
+    .side-foot{flex-direction:row;justify-content:flex-end;padding-top:8px}
+    .mini-steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .quick{grid-template-columns:1fr}
+    .svc-grid,.acc-grid,.grid2{grid-template-columns:1fr}
+    .welcome{padding:28px 22px}
+    .side-nav button svg{display:none}
+    dialog.req form{padding:22px}
+  }
 
   @media (max-width:900px){
     .auth{grid-template-columns:1fr;gap:40px}
@@ -235,38 +343,151 @@
       </div>
     </section>
 
-    <!-- ========== ÁREA DO CLIENTE ========== -->
+    <!-- ========== ÁREA DO CLIENTE (portal) ========== -->
     <section id="vArea" hidden>
-      <div class="area-head">
-        <div>
-          <h1 id="hello">Olá!</h1>
-          <p id="helloEmail"></p>
-        </div>
-        <div class="account">
-          <a class="btn btn-ghost" href="/admin/" id="adminLink" hidden>Painel de administração</a>
-          <button class="btn btn-ghost" type="button" id="btnChangePass">Trocar senha</button>
-          <button class="btn btn-ghost" type="button" id="btnLogout">Sair</button>
+      <div class="portal">
+        <aside class="side">
+          <div class="me">
+            <div class="avatar" id="avatar" aria-hidden="true"></div>
+            <div class="me-txt"><b id="meName"></b><small id="meEmail"></small></div>
+          </div>
+          <nav class="side-nav" aria-label="Área do cliente">
+            <button type="button" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+            <button type="button" data-tab="servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Serviços</button>
+            <button type="button" data-tab="materiais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Materiais</button>
+            <button type="button" data-tab="conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Minha conta</button>
+          </nav>
+          <div class="side-foot">
+            <a class="side-link" href="/admin/" id="adminLink" hidden>Painel de administração</a>
+            <button type="button" class="side-link" id="btnLogout">Sair da conta</button>
+          </div>
+        </aside>
+
+        <div class="content">
+          <div class="msg" id="areaMsg" role="alert" hidden></div>
+
+          <!-- Início -->
+          <div class="tab-panel" data-panel="inicio">
+            <div class="welcome">
+              <h1 id="hello">Olá!</h1>
+              <p>Que bom ter você aqui. Como posso ajudar o seu negócio hoje?</p>
+              <div class="btns">
+                <button type="button" class="btn btn-light" data-request="">Solicitar orçamento</button>
+                <a class="btn btn-outline-light" id="waLink" target="_blank" rel="noopener" hidden>Falar no WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="quick">
+              <button type="button" class="quick-card" data-go-tab="servicos">
+                <span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+                <b>Serviços</b><small id="qServicos">Veja o que posso fazer pelo seu negócio</small>
+              </button>
+              <button type="button" class="quick-card" data-go-tab="materiais">
+                <span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+                <b>Materiais</b><small id="qMateriais">Checklists e guias para baixar</small>
+              </button>
+              <button type="button" class="quick-card" data-go-tab="conta">
+                <span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+                <b>Minha conta</b><small>Seus dados, senha e privacidade</small>
+              </button>
+            </div>
+
+            <div class="block">
+              <div class="block-head"><h2>Materiais recentes</h2><button type="button" class="linkbtn" data-go-tab="materiais">Ver todos</button></div>
+              <ul class="materials" id="recentMaterials"></ul>
+            </div>
+
+            <div class="block" id="howBlock" hidden>
+              <div class="block-head"><h2>Como funciona um projeto</h2></div>
+              <ol class="mini-steps" id="miniSteps"></ol>
+            </div>
+          </div>
+
+          <!-- Serviços -->
+          <div class="tab-panel" data-panel="servicos" hidden>
+            <div class="panel-head"><h1>Serviços</h1><p>Escolha um serviço e envie sua solicitação. Eu respondo com os próximos passos e uma proposta.</p></div>
+            <div class="svc-grid" id="svcGrid"></div>
+            <div class="help-card">
+              <div><b>Não encontrou o que precisa?</b><p>Conte o seu caso e eu indico o melhor caminho.</p></div>
+              <button type="button" class="btn btn-ghost" data-request="Outro assunto">Fale comigo</button>
+            </div>
+          </div>
+
+          <!-- Materiais -->
+          <div class="tab-panel" data-panel="materiais" hidden>
+            <div class="panel-head"><h1>Materiais</h1><p>Conteúdos exclusivos para clientes. Novos materiais aparecem aqui.</p></div>
+            <div class="tools" id="tools" hidden>
+              <input class="search" id="search" type="search" placeholder="Buscar material" aria-label="Buscar material">
+              <div class="chips" id="chips" aria-label="Filtrar por categoria"></div>
+            </div>
+            <ul class="materials" id="materials"></ul>
+            <p class="empty" id="empty" hidden></p>
+          </div>
+
+          <!-- Minha conta -->
+          <div class="tab-panel" data-panel="conta" hidden>
+            <div class="panel-head"><h1>Minha conta</h1><p id="memberSince"></p></div>
+            <div class="acc-grid">
+              <div class="panel">
+                <h2>Seus dados</h2>
+                <form id="formProfile" novalidate>
+                  <div class="msg" id="profileMsg" role="alert" hidden></div>
+                  <div class="field"><label for="pfName">Nome</label><input id="pfName" autocomplete="name" required></div>
+                  <div class="field"><label for="pfEmail">E-mail</label><input id="pfEmail" type="email" disabled><p class="hint">Para trocar o e-mail, fale comigo.</p></div>
+                  <button class="btn btn-primary" type="submit">Salvar dados</button>
+                </form>
+              </div>
+              <div class="panel">
+                <h2>Trocar senha</h2>
+                <form id="formChangePass" novalidate>
+                  <div class="msg" id="changePassMsg" role="alert" hidden></div>
+                  <div class="field"><label for="cpPass">Nova senha</label>
+                    <div class="pw"><input id="cpPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-pw" aria-label="Mostrar senha">Mostrar</button></div>
+                    <p class="hint always">Mínimo de 8 caracteres.</p></div>
+                  <button class="btn btn-primary" type="submit">Salvar senha</button>
+                </form>
+              </div>
+              <div class="panel wide">
+                <h2>Privacidade</h2>
+                <p class="muted">Seus dados são usados apenas para dar acesso à área do cliente e responder seus pedidos. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+                <div class="btns"><a class="btn btn-ghost" id="deleteAccount" href="#">Pedir exclusão da conta</a></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="panel" id="changePassPanel" hidden>
-        <h2>Trocar senha</h2>
-        <form id="formChangePass" novalidate>
-          <div class="msg" id="changePassMsg" role="alert" hidden></div>
-          <div class="field"><label for="cpPass">Nova senha</label>
-            <div class="pw"><input id="cpPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-pw" aria-label="Mostrar senha">Mostrar</button></div>
-            <p class="hint always">Mínimo de 8 caracteres.</p></div>
-          <div class="btns"><button class="btn btn-primary" type="submit">Salvar senha</button><button class="btn btn-ghost" type="button" id="cancelChangePass">Cancelar</button></div>
+      <!-- Janela de solicitação de serviço (Netlify Forms) -->
+      <dialog class="req" id="reqDialog" aria-labelledby="reqTitle">
+        <form id="formRequest" name="solicitacao" method="POST" data-netlify="true" netlify-honeypot="empresa-site" novalidate>
+          <input type="hidden" name="form-name" value="solicitacao">
+          <p class="hp"><label>Não preencha: <input name="empresa-site" tabindex="-1" autocomplete="off"></label></p>
+          <div class="req-head">
+            <h2 id="reqTitle">Solicitar orçamento</h2>
+            <button type="button" class="close" id="reqClose" aria-label="Fechar">&times;</button>
+          </div>
+          <div id="reqBody">
+            <div class="msg" id="reqMsg" role="alert" hidden></div>
+            <div class="field"><label for="rqServico">Serviço</label><select id="rqServico" name="servico"></select></div>
+            <div class="grid2">
+              <div class="field"><label for="rqNome">Nome</label><input id="rqNome" name="nome" autocomplete="name" required></div>
+              <div class="field"><label for="rqEmail">E-mail</label><input id="rqEmail" name="email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="rqEmpresa">Empresa <span class="opt">(opcional)</span></label><input id="rqEmpresa" name="empresa" autocomplete="organization"></div>
+              <div class="field"><label for="rqTel">WhatsApp <span class="opt">(opcional)</span></label><input id="rqTel" name="telefone" type="tel" autocomplete="tel" placeholder="(51) 99999-9999"></div>
+            </div>
+            <div class="field"><label for="rqMsg">Conte sobre o seu projeto</label><textarea id="rqMsg" name="mensagem" required placeholder="Qual é o produto, o que você precisa e se existe algum prazo."></textarea></div>
+            <button class="btn btn-primary" type="submit">Enviar solicitação</button>
+          </div>
+          <div id="reqDone" hidden class="req-done">
+            <div class="done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></div>
+            <h3>Solicitação enviada!</h3>
+            <p>Recebi seu pedido e vou responder em breve pelo e-mail <b id="reqDoneEmail"></b>.</p>
+            <button type="button" class="btn btn-ghost" id="reqDoneClose">Fechar</button>
+          </div>
         </form>
-      </div>
-
-      <div class="msg" id="areaMsg" role="alert" hidden></div>
-      <div class="tools" id="tools" hidden>
-        <input class="search" id="search" type="search" placeholder="Buscar material" aria-label="Buscar material">
-        <div class="chips" id="chips" aria-label="Filtrar por categoria"></div>
-      </div>
-      <ul class="materials" id="materials"></ul>
-      <p class="empty" id="empty" hidden></p>
+      </dialog>
     </section>
 
   </div>
@@ -288,14 +509,16 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 /* ---------- Visual: nome e cores do site ---------- */
-fetch('content/site.json').then(r => r.json()).then(d => {
+const SITE = fetch('content/site.json').then(r => r.json()).catch(() => null);
+SITE.then(d => {
+  if (!d) return;
   const n = `${d.hero.nome} ${d.hero.sobrenome}`.trim();
   $('brandName').textContent = n;
   $('brandMark').textContent = (d.hero.nome[0] || '') + (d.hero.sobrenome[0] || '');
   $('footer').textContent = `© ${new Date().getFullYear()} ${n}`;
   if (d.cores?.principal) document.documentElement.style.setProperty('--primary', d.cores.principal);
   if (d.cores?.destaque) document.documentElement.style.setProperty('--accent', d.cores.destaque);
-}).catch(() => {});
+});
 
 /* ---------- Telas ---------- */
 const views = ['vLoading', 'vAuth', 'vCheckEmail', 'vRecover', 'vNewPass', 'vNotice', 'vArea'];
@@ -486,27 +709,105 @@ $('formNewPass').addEventListener('submit', async e => {
   busy(e.target, false);
 });
 
-/* ---------- Área do cliente ---------- */
-let allMaterials = [], activeCat = 'Todos';
+/* ---------- Área do cliente (portal) ---------- */
+let allMaterials = [], activeCat = 'Todos', currentUser = null, siteData = null;
+const TAB_KEY = 'bb_aba';
+
+function initials(nome, email) {
+  const p = (nome || '').trim().split(/\s+/).filter(Boolean);
+  if (p.length) return ((p[0][0] || '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+  return (email || '?')[0].toUpperCase();
+}
+
+function setTab(tab) {
+  if (!document.querySelector(`[data-panel="${tab}"]`)) tab = 'inicio';
+  document.querySelectorAll('.tab-panel').forEach(p => p.hidden = p.dataset.panel !== tab);
+  document.querySelectorAll('.side-nav button').forEach(b => {
+    if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  try { sessionStorage.setItem(TAB_KEY, tab); } catch {}
+  msg('areaMsg', '');
+  window.scrollTo({top: 0});
+}
+document.querySelectorAll('.side-nav button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+document.querySelectorAll('[data-go-tab]').forEach(b => b.onclick = () => setTab(b.dataset.goTab));
+
+function fillUser(user) {
+  const nome = user.user_metadata?.full_name || '';
+  $('hello').textContent = nome ? `Olá, ${nome.split(' ')[0]}!` : 'Olá!';
+  $('meName').textContent = nome || 'Cliente';
+  $('meEmail').textContent = user.email;
+  $('avatar').textContent = initials(nome, user.email);
+  $('pfName').value = nome;
+  $('pfEmail').value = user.email;
+  $('adminLink').hidden = !(user.app_metadata?.roles || []).includes('admin');
+  $('memberSince').textContent = user.created_at
+    ? 'Cliente desde ' + new Date(user.created_at).toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'}) + '.' : '';
+}
+
 async function openArea(welcome) {
   const token = await validToken();
   if (!token) return showAuth('login');
   let user;
   try { user = await api('/user', {token}); }
   catch { clearSession(); return showAuth('login'); }
-
-  const nome = user.user_metadata?.full_name || '';
-  $('hello').textContent = nome ? `Olá, ${nome.split(' ')[0]}!` : 'Olá!';
-  $('helloEmail').textContent = user.email;
-  $('adminLink').hidden = !(user.app_metadata?.roles || []).includes('admin');
-  $('changePassPanel').hidden = true;
+  currentUser = user;
+  fillUser(user);
+  siteData = await SITE;
+  renderSiteParts();
   show('vArea');
-  if (welcome) msg('areaMsg', welcome, 'ok'); else msg('areaMsg', '');
+  let tab = 'inicio';
+  try { tab = sessionStorage.getItem(TAB_KEY) || 'inicio'; } catch {}
+  setTab(tab);
+  if (welcome) msg('areaMsg', welcome, 'ok');
   loadMaterials(token);
 }
 
+/* Serviços, "como funciona" e WhatsApp vêm do conteúdo do site */
+function renderSiteParts() {
+  const d = siteData || {};
+  const servicos = d.servicos?.lista || [];
+  $('svcGrid').innerHTML = servicos.map(s => `
+    <article class="svc">
+      <h3>${esc(s.titulo)}</h3>
+      <p>${esc(s.descricao)}</p>
+      ${(s.tags || []).length ? `<div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      <button type="button" class="btn btn-primary" data-request="${esc(s.titulo)}">Solicitar este serviço</button>
+    </article>`).join('') || '<p class="empty">Os serviços aparecem aqui em breve.</p>';
+  $('qServicos').textContent = servicos.length ? `${servicos.length} serviços disponíveis` : 'Veja o que posso fazer pelo seu negócio';
+  $('rqServico').innerHTML = [...servicos.map(s => s.titulo), 'Outro assunto'].map(t => `<option>${esc(t)}</option>`).join('');
+
+  const passos = d.como_funciona?.passos || [];
+  $('howBlock').hidden = !passos.length;
+  $('miniSteps').innerHTML = passos.map(p => `<li><b>${esc(p.titulo)}</b><span>${esc(p.descricao)}</span></li>`).join('');
+
+  const c = d.contato || {};
+  if (c.whatsapp) {
+    $('waLink').href = 'https://wa.me/' + String(c.whatsapp).replace(/\D/g, '') + (c.whatsapp_mensagem ? '?text=' + encodeURIComponent(c.whatsapp_mensagem) : '');
+    $('waLink').hidden = false;
+  }
+  const email = c.email || '';
+  $('deleteAccount').href = `mailto:${email}?subject=${encodeURIComponent('Pedido de exclusão de conta')}&body=${encodeURIComponent('Olá! Peço a exclusão da minha conta da área do cliente, cadastrada com o e-mail ' + (currentUser?.email || '') + '.')}`;
+  document.querySelectorAll('[data-request]').forEach(b => b.onclick = () => openRequest(b.dataset.request));
+}
+
+/* ---------- Materiais ---------- */
+function materialItem(m) {
+  const ext = m.arquivo ? m.arquivo.split('.').pop().toUpperCase().slice(0, 4) : '';
+  const icon = m.arquivo
+    ? `<div class="filetype" aria-hidden="true">${esc(ext)}</div>`
+    : `<div class="filetype link" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>`;
+  const meta = [m.categoria, m.data && new Date(m.data + 'T12:00').toLocaleDateString('pt-BR')].filter(Boolean).join(' · ');
+  const action = m.arquivo
+    ? `<button class="btn btn-ghost" type="button" data-file="${esc(m.arquivo)}">Baixar</button>`
+    : m.link ? `<a class="btn btn-ghost" href="${esc(m.link)}" target="_blank" rel="noopener">Abrir</a>` : '';
+  return `<li class="mat">${icon}<div><h3>${esc(m.titulo)}</h3>${m.descricao ? `<p>${esc(m.descricao)}</p>` : ''}${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>${action}</li>`;
+}
+function bindDownloads(root) { root.querySelectorAll('[data-file]').forEach(b => b.onclick = () => download(b)); }
+
 async function loadMaterials(token) {
   $('materials').innerHTML = '<li class="empty">Carregando materiais…</li>';
+  $('recentMaterials').innerHTML = '<li class="empty">Carregando…</li>';
   $('empty').hidden = true;
   try {
     const res = await fetch(MATERIAIS, {headers: {Authorization: 'Bearer ' + token}});
@@ -515,10 +816,17 @@ async function loadMaterials(token) {
     allMaterials = (await res.json()).materiais || [];
   } catch {
     $('materials').innerHTML = '';
+    $('recentMaterials').innerHTML = '<li class="empty">Não foi possível carregar os materiais agora.</li>';
     $('empty').textContent = 'Não foi possível carregar os materiais agora. Recarregue a página em instantes.';
     $('empty').hidden = false;
     return;
   }
+  $('qMateriais').textContent = allMaterials.length
+    ? `${allMaterials.length} ${allMaterials.length === 1 ? 'material disponível' : 'materiais disponíveis'}` : 'Checklists e guias para baixar';
+  $('recentMaterials').innerHTML = allMaterials.slice(0, 3).map(materialItem).join('')
+    || '<li class="empty">Ainda não há materiais publicados. Volte em breve!</li>';
+  bindDownloads($('recentMaterials'));
+
   const cats = [...new Set(allMaterials.map(m => m.categoria).filter(Boolean))];
   $('chips').innerHTML = ['Todos', ...cats].map(c => `<button class="chip" type="button" aria-pressed="${c === 'Todos'}">${esc(c)}</button>`).join('');
   $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => {
@@ -537,20 +845,11 @@ function renderMaterials() {
   const list = allMaterials.filter(m =>
     (activeCat === 'Todos' || m.categoria === activeCat) &&
     (!q || `${m.titulo} ${m.descricao} ${m.categoria}`.toLowerCase().includes(q)));
-  $('materials').innerHTML = list.map((m, i) => {
-    const ext = m.arquivo ? m.arquivo.split('.').pop().toUpperCase().slice(0, 4) : '';
-    const icon = m.arquivo
-      ? `<div class="filetype" aria-hidden="true">${esc(ext)}</div>`
-      : `<div class="filetype link" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B1E2E" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>`;
-    const meta = [m.categoria, m.data && new Date(m.data + 'T12:00').toLocaleDateString('pt-BR')].filter(Boolean).join(' · ');
-    const action = m.arquivo
-      ? `<button class="btn btn-ghost" type="button" data-file="${esc(m.arquivo)}">Baixar</button>`
-      : m.link ? `<a class="btn btn-ghost" href="${esc(m.link)}" target="_blank" rel="noopener">Abrir</a>` : '';
-    return `<li class="mat">${icon}<div><h3>${esc(m.titulo)}</h3>${m.descricao ? `<p>${esc(m.descricao)}</p>` : ''}${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>${action}</li>`;
-  }).join('');
+  $('materials').innerHTML = list.map(materialItem).join('');
+  $('materials').hidden = !list.length;
   $('empty').hidden = list.length > 0;
   $('empty').textContent = allMaterials.length ? 'Nenhum material encontrado com esse filtro.' : 'Ainda não há materiais publicados. Volte em breve!';
-  $('materials').querySelectorAll('[data-file]').forEach(b => b.onclick = () => download(b));
+  bindDownloads($('materials'));
 }
 $('search').addEventListener('input', renderMaterials);
 
@@ -568,16 +867,67 @@ async function download(btn) {
     const a = Object.assign(document.createElement('a'), {href: url, download: btn.dataset.file});
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    msg('areaMsg', '');
   } catch {
     msg('areaMsg', 'Não foi possível baixar este arquivo agora. Tente novamente em instantes.');
   }
   btn.disabled = false; btn.textContent = original;
 }
 
-/* Trocar senha e sair */
-$('btnChangePass').onclick = () => { $('changePassPanel').hidden = false; msg('changePassMsg', ''); $('cpPass').focus(); };
-$('cancelChangePass').onclick = () => { $('changePassPanel').hidden = true; $('formChangePass').reset(); };
+/* ---------- Solicitar serviço (Netlify Forms) ---------- */
+const dlg = $('reqDialog');
+function openRequest(servico) {
+  const f = $('formRequest');
+  f.reset();
+  $('reqBody').hidden = false; $('reqDone').hidden = true; msg('reqMsg', '');
+  f.querySelectorAll('.field.invalid').forEach(x => x.classList.remove('invalid'));
+  if (servico) $('rqServico').value = servico; else $('rqServico').selectedIndex = 0;
+  $('reqTitle').textContent = servico && servico !== 'Outro assunto' ? 'Solicitar serviço' : 'Solicitar orçamento';
+  $('rqNome').value = currentUser?.user_metadata?.full_name || '';
+  $('rqEmail').value = currentUser?.email || '';
+  dlg.showModal();
+  $('rqMsg').focus();
+}
+$('reqClose').onclick = () => dlg.close();
+$('reqDoneClose').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('formRequest').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  const checks = {rqNome: !$('rqNome').value.trim(), rqEmail: !emailOk($('rqEmail').value.trim()), rqMsg: !$('rqMsg').value.trim()};
+  Object.entries(checks).forEach(([id, bad]) => $(id).closest('.field').classList.toggle('invalid', bad));
+  const firstBad = Object.keys(checks).find(k => checks[k]);
+  if (firstBad) { msg('reqMsg', 'Preencha nome, e-mail e uma mensagem sobre o projeto.'); return $(firstBad).focus(); }
+  busy(f, true); msg('reqMsg', '');
+  try {
+    const res = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(new FormData(f)).toString()});
+    if (!res.ok) throw 0;
+    $('reqDoneEmail').textContent = $('rqEmail').value.trim();
+    $('reqBody').hidden = true; $('reqDone').hidden = false;
+    $('reqDoneClose').focus();
+  } catch {
+    const email = siteData?.contato?.email || '';
+    const body = `Serviço: ${$('rqServico').value}\nNome: ${$('rqNome').value}\nEmpresa: ${$('rqEmpresa').value}\nWhatsApp: ${$('rqTel').value}\n\n${$('rqMsg').value}`;
+    $('reqMsg').innerHTML = `Não foi possível enviar agora. <a href="mailto:${esc(email)}?subject=${encodeURIComponent('Solicitação: ' + $('rqServico').value)}&body=${encodeURIComponent(body)}" style="color:inherit">Envie por e-mail</a> ou tente de novo.`;
+    $('reqMsg').className = 'msg error'; $('reqMsg').hidden = false;
+  }
+  busy(f, false);
+});
+['rqNome', 'rqEmail', 'rqMsg'].forEach(id => $(id).addEventListener('input', () => $(id).closest('.field').classList.remove('invalid')));
+
+/* ---------- Minha conta ---------- */
+$('formProfile').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nome = $('pfName').value.trim();
+  if (!nome) return msg('profileMsg', 'Informe seu nome.');
+  busy(e.target, true);
+  try {
+    const user = await api('/user', {method: 'PUT', token: await validToken(), body: {data: {full_name: nome}}});
+    currentUser = user; fillUser(user);
+    msg('profileMsg', 'Dados salvos.', 'ok');
+  } catch (err) { msg('profileMsg', err.message); }
+  busy(e.target, false);
+});
 $('formChangePass').addEventListener('submit', async e => {
   e.preventDefault();
   const pass = $('cpPass').value;
@@ -585,14 +935,15 @@ $('formChangePass').addEventListener('submit', async e => {
   busy(e.target, true);
   try {
     await api('/user', {method: 'PUT', token: await validToken(), body: {password: pass}});
-    e.target.reset(); $('changePassPanel').hidden = true;
-    msg('areaMsg', 'Senha alterada.', 'ok');
+    e.target.reset();
+    msg('changePassMsg', 'Senha alterada.', 'ok');
   } catch (err) { msg('changePassMsg', err.message); }
   busy(e.target, false);
 });
 $('btnLogout').onclick = async () => {
   const s = getSession();
   clearSession();
+  try { sessionStorage.removeItem(TAB_KEY); } catch {}
   if (s) api('/logout', {method: 'POST', token: s.access_token}).catch(() => {});
   showAuth('login');
   msg('loginMsg', 'Você saiu da sua conta.', 'ok');
