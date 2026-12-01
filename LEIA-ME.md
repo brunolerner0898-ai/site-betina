@@ -107,6 +107,33 @@ O site tem dois formulários, ambos pelo **Netlify Forms** (grátis, não gasta 
 
 **Teste:** envie uma mensagem pelo site. Ela deve aparecer em **Forms** no Netlify e chegar no e-mail da Betina.
 
+## Passo 7b: Receber as mensagens no e-mail
+
+1. No Netlify, abra **Forms** e clique em **Forms settings** (ou **Form notifications**)
+2. **Add notification → Email notification**
+3. **Event:** New form submission · **Email to notify:** o e-mail da Betina · **Form:** Any form (qualquer formulário)
+4. Salve. Os e-mails chegam de `formresponses@netlify.com`. Na primeira vez, confira a caixa de **spam** e marque como "não é spam"
+
+## Passo 7c: Receber um aviso no WhatsApp (opcional, grátis)
+
+O site já tem uma função que manda um aviso no WhatsApp a cada mensagem ou pedido recebido, usando o **CallMeBot** (gratuito para uso pessoal).
+
+**1. Pegar a chave do CallMeBot (no celular que vai receber os avisos)**
+1. Abra https://www.callmebot.com/blog/free-api-whatsapp-messages/ e veja o **número atual do robô** (ele muda às vezes)
+2. Salve esse número nos contatos do celular
+3. Mande para ele, pelo WhatsApp, a mensagem: `I allow callmebot to send me messages`
+4. Em alguns minutos chega a resposta com a sua **APIKEY** (um número). Se não chegar em 2 minutos, tente de novo no dia seguinte
+
+**2. Colocar no Netlify**
+1. No projeto, use **Find a setting** e procure **Environment variables**
+2. Crie a variável `WHATSAPP_AVISO_NUMERO` com o número que recebe os avisos, com + e DDI. Ex.: `+5551999998888`
+3. Crie a variável `WHATSAPP_AVISO_APIKEY` com a chave recebida
+4. **Publique de novo** (Deploys → Trigger deploy, ou envie os arquivos pelo GitHub). As variáveis só passam a valer depois de uma nova publicação
+
+**3. Testar:** envie uma mensagem pelo site. O aviso chega no WhatsApp em alguns segundos.
+
+Observação: o CallMeBot é um serviço gratuito e não oficial. Se ele falhar, o envio do formulário continua funcionando e o e-mail continua chegando.
+
 ## Passo 8: Conferir a prévia no WhatsApp
 
 A imagem de prévia está configurada para o endereço **betinabackes.netlify.app**. Se o endereço do site for outro (ou quando tiver domínio próprio), troque `betinabackes.netlify.app` pelo endereço novo nas linhas `og:url` e `og:image` do `index.html`.
